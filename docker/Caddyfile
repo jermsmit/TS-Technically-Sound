@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# HTTPS for TS on your own network, with a certificate from Caddy's own local authority.
+# TS_HOST: the name or IP address other devices use to reach this computer, e.g. TS_HOST=192.168.1.50 or ts.lan.
+# Each device trusts Caddy's root certificate once: docs/docker.md.
+{
+	local_certs
+	skip_install_trust
+	admin off
+}
+
+https://{$TS_HOST}:8443 {
+	tls internal
+	reverse_proxy ts:8080
+}

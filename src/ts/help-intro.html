@@ -1,0 +1,13 @@
+    <!-- TS: the help panel's opening (src/ts/help-intro.html) -->
+    <div class="ts-helpintro">
+      <p><b>TS · Technically Sound</b> {{TS_VERSION}} by Jermal Smith (Technically Smith): a receive-only fork of <a href="{{UP_REPO_URL}}" target="_blank" rel="noopener">OFFgrid-SDR</a> {{UP_VERSION}}, restyled, with a rail of pages down the left and ADS-B aircraft decoding. Everything below the line is OFFgrid-SDR's own guide and history, which TS keeps.</p>
+      <p>Project page: <a href="{{TS_REPO_URL}}" target="_blank" rel="noopener">{{TS_REPO_URL}}</a> · the original: <a href="{{UP_REPO_URL}}" target="_blank" rel="noopener">{{UP_REPO_URL}}</a></p>
+    </div>
+    <h3>New in TS {{TS_VERSION}}</h3>
+    <ul>
+      <li><b>Aircraft (ADS-B, 1090 MHz).</b> A new mode, ADS-B, under More: flight numbers, positions, heights, speeds, tracks, climb rates and squawks (7500, 7600 and 7700 flagged). TS tunes to 1090 MHz and runs the stick at 2.4 MS/s. A list in the decoder box, and the <b>Aircraft</b> page: an offline scope centred on your location (Settings → Location), with range rings in km and nautical miles, trails and heights by colour; click an aircraft for its details. Each message's checksum is checked, and single-bit errors are repaired. In the demo: six aircraft circling Newark and JFK on "1090 MHz ADS-B".</li>
+      <li><b>The TS look:</b> navy and cyan, with orange for the power key, alerts and you on the scope. OFFgrid-SDR's amber is still in Settings → Display.</li>
+      <li><b>A rail of pages</b> down the left: Radio, Aircraft, Logbook (opens the radio's logbook), what's coming (Meshtastic, sensors, pagers, balloons, propagation), the Roadmap, Help, Settings and About. Escape goes back to the radio.</li>
+      <li><b>Check for updates</b> now looks at TS's own repository. Settings backups are the same format as OFFgrid-SDR's, so either can read the other's.</li>
+    </ul>
+    <h3 class="ts-uphist">OFFgrid-SDR's guide and release history</h3>

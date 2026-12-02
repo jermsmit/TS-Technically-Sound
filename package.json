@@ -1,0 +1,21 @@
+{
+  "name": "ts-technically-sound",
+  "version": "1.0.0",
+  "description": "TS (Technically Sound): a receive-only RTL-SDR receiver in the browser. A fork of OFFgrid-SDR, with ADS-B.",
+  "author": "Jermal Smith (Technically Smith)",
+  "license": "GPL-3.0-or-later",
+  "private": true,
+  "type": "module",
+  "repository": { "type": "git", "url": "https://github.com/jermsmit/TS-Technically-Sound.git" },
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check",
+    "test": "node tests/adsb.test.mjs && node tests/headers.test.mjs",
+    "smoke": "node tests/smoke.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

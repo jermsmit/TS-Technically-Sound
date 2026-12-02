@@ -1,0 +1,146 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later
+   ---- TS (Technically Sound) theme, pasted by the build after OFFgrid-SDR's own styles.
+   The Technically Smith look: deep navy, cyan light, orange kept for things that matter (power, alerts, you on the map).
+   OFFgrid-SDR's design runs on tokens (its "chassis" and "screen"), so most of the restyle is re-pointing them here. */
+:root{
+  /* TS's own */
+  --ts-bg:#08111f; --ts-bg2:#0b1628; --ts-panel:#0f1d33; --ts-panel-hi:#15284a; --ts-edge:#1d3456; --ts-edge-hi:#2a4a78;
+  --ts-ink:#e6f1ff; --ts-ink-dim:#8ea4bf; --ts-cyan:#38d6ff; --ts-cyan-dim:#145c78; --ts-orange:#ff8a3d; --ts-orange-dim:#7a3a12;
+  --ts-grid:rgba(110,170,230,.16); --ts-glow:0 0 18px rgba(56,214,255,.28); --ts-nav:72px;
+  --ts-font:"IBM Plex Sans Condensed","Barlow Semi Condensed",system-ui,sans-serif;
+
+  /* OFFgrid-SDR's chassis -> TS navy */
+  --case:var(--ts-bg); --plate:#0f1d33; --plate-hi:#15284a; --edge:#1d3456; --edge-hi:#2a4a78; --bezel:#050c17;
+  --ink:var(--ts-ink); --ink-dim:#9db2cc; --key-dark:#06101d; --key-shine:rgba(150,210,255,.07); --key-hover:#1c3560;
+  --shade:rgba(0,0,0,.55); --notice-bg:#1d140c; --notice-edge:var(--ts-orange);
+  --red:#ff6a5a; --warn:#ffb07a; --green:#7fe0a8; --signal:var(--ts-orange);
+  --tex:linear-gradient(transparent, transparent);
+  /* its screen */
+  --glass:#040a14; --scope:#030812; --s-ink:#dbe8f7; --s-ink-dim:#8399b3; --s-edge:#18304f; --s-plate:#0a1526; --s-plate-hi:#10203a;
+  /* the display colour: TS cyan unless Settings -> Display says otherwise */
+  --vfd:#38d6ff; --vfd-dim:#145c78; --vfd-ghost:#061f30; --vfd-rgb:56,214,255; --vfd-ink:#e0f7ff;
+}
+/* OFFgrid-SDR's amber, still there to choose (it was the default before TS) */
+html[data-theme="amber"]{--vfd:#ffb000; --vfd-dim:#6d4f06; --vfd-ghost:#2a2005; --vfd-rgb:255,176,0; --vfd-ink:#fff1cc;}
+
+body{background:radial-gradient(1100px 520px at 72% -8%, rgba(56,214,255,.07), transparent 62%), radial-gradient(900px 600px at -10% 110%, rgba(255,138,61,.05), transparent 60%), var(--ts-bg) !important;}
+#splash{background:var(--ts-bg) !important;}
+.splashin img{border-radius:22%; box-shadow:0 0 0 1px rgba(56,214,255,.35), 0 0 60px rgba(56,214,255,.25) !important;}
+.splashname{letter-spacing:.08em;}
+.splashtag{font:500 .95rem/1 var(--ts-font); color:var(--ts-ink-dim); letter-spacing:.12em; text-transform:uppercase;}
+
+/* the power key, in TS orange */
+.tb-power{background:var(--ts-orange) !important; border-color:#a8501c !important; color:#1a0b02 !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 #9a4512, 0 0 22px rgba(255,138,61,.25) !important;}
+.tb-power:hover{background:#ff9d5c !important;}
+.tb-power.on, #powerBtn[aria-pressed="true"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 3px 0 #9a4512, 0 0 30px rgba(255,138,61,.45) !important;}
+
+/* the keys' faces: OFFgrid-SDR's raised keys, in navy (its own tokens, set after its rule) */
+:root{--lip:#040a14; --face-top:#1f3a61; --face-bot:#152a49; --well:#040a14;}
+.app button:not(.badge):not(.cwbtn):not(.clockbtn):not(.mf):not(.jlitem):not(.sortby):not(.demoitem):not(.dabstation):not(.helpold),
+dialog .dlgclose, .sudlg .cwbtn, .updrow .cwbtn, #geoBtn, #suGeo, .setpane button:not([role=tab]), .lblbox button, .ovlpop button{border-color:#0b1729 !important; border-top-color:#355d93 !important;}
+.app button:not(.badge):not(.cwbtn):not(.clockbtn):not(.mf):not(.jlitem):not(.sortby):not(.demoitem):not(.dabstation):hover:not(:disabled){background:linear-gradient(180deg, #2a4a78, #1c3560) !important;}
+/* drawers and keys: a touch of glass */
+.plate{background:linear-gradient(180deg, rgba(21,40,74,.92), rgba(13,27,48,.92)) !important; border-color:var(--ts-edge) !important;}
+button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-mix(in srgb, var(--acc) 30%, transparent), 0 0 14px color-mix(in srgb, var(--acc) 22%, transparent) !important;}
+.readout{box-shadow:inset 0 0 0 1px var(--s-edge), 0 0 24px rgba(56,214,255,.06);}
+
+/* ============================================================== the TS shell: a rail of pages down the left */
+.app{margin-left:var(--ts-nav); width:calc(100% - var(--ts-nav));}
+.ts-nav{position:fixed; z-index:60; left:0; top:0; bottom:0; width:var(--ts-nav); display:flex; flex-direction:column; align-items:stretch; gap:2px;
+  padding:10px 6px calc(10px + env(safe-area-inset-bottom,0px)); background:linear-gradient(180deg, #0a1628, #07101d); border-right:1px solid var(--ts-edge);
+  font-family:var(--ts-font); overflow-y:auto; scrollbar-width:none;}
+.ts-nav::-webkit-scrollbar{display:none;}
+.ts-brand{display:grid; justify-items:center; gap:4px; padding:4px 0 10px; margin-bottom:6px; border-bottom:1px solid var(--ts-edge); text-decoration:none; color:var(--ts-ink); cursor:pointer; background:none; border-left:0; border-right:0; border-top:0; box-shadow:none;}
+.ts-brand:hover{background:none;}
+.ts-brand img{width:40px; height:40px; border-radius:10px; box-shadow:0 0 16px rgba(56,214,255,.25);}
+.ts-brand span{font:600 .62rem/1 var(--ts-font); letter-spacing:.14em; color:var(--ts-ink-dim);}
+.ts-navbtn{position:relative; display:grid; justify-items:center; gap:3px; padding:8px 2px 7px; border-radius:10px; border:1px solid transparent; background:none; box-shadow:none;
+  color:var(--ts-ink-dim); font:500 .66rem/1.1 var(--ts-font); text-align:center; cursor:pointer;}
+.ts-navbtn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+.ts-navbtn:hover{background:rgba(56,214,255,.06); color:var(--ts-ink);}
+.ts-navbtn[aria-current="page"]{background:linear-gradient(180deg, rgba(56,214,255,.16), rgba(56,214,255,.06)); border-color:rgba(56,214,255,.35); color:var(--ts-cyan); box-shadow:var(--ts-glow);}
+.ts-navbtn[aria-current="page"]::before{content:""; position:absolute; left:-6px; top:10px; bottom:10px; width:3px; border-radius:0 3px 3px 0; background:var(--ts-cyan); box-shadow:0 0 10px var(--ts-cyan);}
+.ts-navbtn.soon{opacity:.55;}
+.ts-navbtn.soon::after{content:"soon"; position:absolute; top:3px; right:3px; font:600 .5rem/1 var(--ts-font); letter-spacing:.06em; padding:2px 3px; border-radius:4px; background:var(--ts-orange-dim); color:#ffd7bd;}
+.ts-navsep{margin:8px 6px 4px; font:600 .55rem/1 var(--ts-font); letter-spacing:.14em; color:#5d7594; text-align:center; text-transform:uppercase;}
+.ts-navfill{flex:1;}
+.ts-badge{position:absolute; top:4px; right:6px; min-width:16px; padding:1px 4px; border-radius:8px; background:var(--ts-cyan); color:#02131c; font:700 .58rem/1.3 var(--ts-digits, ui-monospace); box-shadow:0 0 8px rgba(56,214,255,.5);}
+
+/* pages laid over the radio (which keeps running underneath) */
+.ts-page{position:fixed; z-index:55; top:0; bottom:0; left:var(--ts-nav); right:0; overflow:auto; background:radial-gradient(1000px 500px at 80% -10%, rgba(56,214,255,.07), transparent 60%), var(--ts-bg);
+  color:var(--ts-ink); font-family:var(--ts-font); padding:22px 28px 40px;}
+.ts-page h1{margin:0; font:600 1.55rem/1.1 var(--ts-font); letter-spacing:.01em;}
+.ts-page h2{margin:26px 0 10px; font:600 1.05rem/1.2 var(--ts-font); color:var(--ts-cyan); letter-spacing:.04em; text-transform:uppercase;}
+.ts-page p{line-height:1.55; color:#c4d4e8; max-width:78ch;}
+.ts-page a{color:var(--ts-cyan);}
+.ts-pagehead{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-bottom:16px;}
+.ts-pagehead .ts-sub{color:var(--ts-ink-dim); font-size:.92rem;}
+.ts-actions{display:flex; flex-wrap:wrap; gap:6px; margin-left:auto;}
+.ts-btn{font:500 .88rem/1 var(--ts-font); padding:8px 12px; border-radius:8px; border:1px solid var(--ts-edge-hi); background:var(--ts-panel-hi); color:var(--ts-ink); cursor:pointer; box-shadow:none;}
+.ts-btn:hover{background:#1c3560;}
+.ts-btn.primary{background:var(--ts-cyan); border-color:var(--ts-cyan); color:#02131c; font-weight:600; box-shadow:var(--ts-glow);}
+.ts-btn.primary:hover{background:#6ae1ff;}
+.ts-btn[aria-pressed="true"]{border-color:var(--ts-cyan); color:var(--ts-cyan);}
+.ts-card{background:linear-gradient(180deg, rgba(21,40,74,.75), rgba(13,27,48,.75)); border:1px solid var(--ts-edge); border-radius:14px; padding:16px 18px;}
+
+/* the Aircraft page */
+.ts-acgrid{display:grid; grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr); gap:16px; height:calc(100dvh - 120px); min-height:440px;}
+.ts-scopewrap{position:relative; border-radius:16px; border:1px solid var(--ts-edge); background:radial-gradient(circle at 50% 50%, #0b1a30, #050c17 75%); overflow:hidden; box-shadow:inset 0 0 60px rgba(56,214,255,.05);}
+.ts-scopewrap canvas{position:absolute; inset:0; width:100%; height:100%; cursor:crosshair;}
+.ts-accard{position:absolute; right:12px; top:12px; width:min(300px,60%); padding:12px 14px; border-radius:12px; border:1px solid rgba(255,138,61,.45); background:rgba(6,14,26,.92); font-size:.86rem; line-height:1.45; white-space:pre-line; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+.ts-accard b{display:block; font-size:1.05rem; color:var(--ts-orange); margin-bottom:4px;}
+.ts-accard a{font-size:.82rem;}
+.ts-actable{border-radius:16px; border:1px solid var(--ts-edge); background:rgba(8,17,31,.85); overflow:auto;}
+.ts-actable table{width:100%; border-collapse:collapse; font-size:.86rem;}
+.ts-actable th{position:sticky; top:0; z-index:1; background:#0d1b31; color:var(--ts-ink-dim); font-weight:600; text-align:left; padding:9px 8px; border-bottom:1px solid var(--ts-edge); white-space:nowrap;}
+.ts-actable td{padding:7px 8px; border-bottom:1px solid rgba(29,52,86,.55); white-space:nowrap;}
+.ts-actable td.n, .ts-actable th.n{text-align:right; font-family:var(--digits, ui-monospace); font-variant-numeric:tabular-nums;}
+.ts-actable tr{cursor:pointer;}
+.ts-actable tbody tr:hover{background:rgba(56,214,255,.06);}
+.ts-actable tr.sel{background:rgba(255,138,61,.12);}
+.ts-actable tr.stale{opacity:.45;}
+.ts-actable tr.emerg td{color:#ff8f80; font-weight:600;}
+.ts-actable .call{font-weight:600; color:var(--ts-ink);}
+.ts-empty{padding:28px 18px; color:var(--ts-ink-dim); line-height:1.6;}
+.ts-swatch{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:0;}
+@media (max-width: 980px){ .ts-acgrid{grid-template-columns:1fr; height:auto;} .ts-scopewrap{height:62vh;} }
+
+/* Roadmap and About */
+.ts-road{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:14px;}
+.ts-road .ts-card h3{margin:0 0 4px; font:600 1.05rem/1.2 var(--ts-font);}
+.ts-road .ts-card .ts-freq{font-family:var(--digits, ui-monospace); color:var(--ts-cyan); font-size:.84rem;}
+.ts-road .ts-card p{margin:8px 0 0; font-size:.9rem;}
+.ts-pill{display:inline-block; padding:3px 8px; border-radius:999px; font:600 .66rem/1 var(--ts-font); letter-spacing:.08em; text-transform:uppercase; vertical-align:middle; margin-left:6px;}
+.ts-pill.done{background:rgba(127,224,168,.15); color:#9df0bf; border:1px solid rgba(127,224,168,.35);}
+.ts-pill.next{background:rgba(56,214,255,.12); color:var(--ts-cyan); border:1px solid rgba(56,214,255,.35);}
+.ts-pill.later{background:rgba(255,138,61,.1); color:#ffb98a; border:1px solid rgba(255,138,61,.3);}
+.ts-card.focus{border-color:var(--ts-cyan); box-shadow:var(--ts-glow);}
+.ts-about{display:grid; grid-template-columns:auto 1fr; gap:22px; align-items:center; margin-bottom:8px;}
+.ts-about img{width:120px; height:120px; border-radius:26px; box-shadow:0 0 0 1px rgba(56,214,255,.35), 0 0 50px rgba(56,214,255,.25);}
+.ts-about .ts-name{font:700 2.1rem/1 var(--ts-font); letter-spacing:.02em;}
+.ts-about .ts-name small{display:block; margin-top:6px; font:500 1rem/1.2 var(--ts-font); color:var(--ts-ink-dim); letter-spacing:.06em;}
+.ts-facts{display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:14px; margin-top:6px;}
+.ts-facts .ts-card h3{margin:0 0 6px; font:600 .98rem/1.2 var(--ts-font); color:var(--ts-ink);}
+.ts-facts .ts-card p{margin:0; font-size:.9rem;}
+.ts-mono{font-family:var(--digits, ui-monospace); font-size:.86rem; color:var(--ts-ink-dim);}
+
+/* the ADS-B box on the radio's screen (OFFgrid-SDR's decoder boxes, one more column set) */
+#tsAdsbBox .aprsrow{grid-template-columns:4.2rem 6.4rem 6rem 3.2rem 3.4rem 2.8rem minmax(8rem,1fr);}
+@media (max-width:760px){ #tsAdsbBox .aprsrow{grid-template-columns:4.2rem 6rem 5.6rem minmax(8rem,1fr);} #tsAdsbBox .aprsrow > :nth-child(4), #tsAdsbBox .aprsrow > :nth-child(5), #tsAdsbBox .aprsrow > :nth-child(6){display:none;} }
+#tsAdsbBox .aprsrow.ts-emerg span{color:#ff8f80;}
+
+/* help panel: TS's part */
+.ts-helpintro{margin:4px 0 12px; padding:12px 14px; border-radius:10px; border:1px solid rgba(56,214,255,.35); background:rgba(56,214,255,.06);}
+.ts-helpintro p{margin:0 0 6px;}
+.ts-uphist{margin-top:22px; padding-top:12px; border-top:1px dashed var(--edge);}
+
+/* screens too narrow for a rail: it becomes a bar along the bottom */
+@media (max-width: 700px){
+  :root{--ts-nav:0px;}
+  .ts-nav{top:auto; right:0; width:auto; height:58px; flex-direction:row; padding:4px 6px; border-right:0; border-top:1px solid var(--ts-edge); overflow-x:auto;}
+  .ts-nav .ts-brand, .ts-nav .ts-navsep, .ts-nav .soon, .ts-navfill{display:none;}
+  .ts-navbtn{min-width:62px;}
+  .app{height:calc(100dvh - 58px) !important;}
+  .ts-page{bottom:58px;}
+}
+@media (prefers-reduced-motion: reduce){ .ts-navbtn, .ts-btn{transition:none;} }

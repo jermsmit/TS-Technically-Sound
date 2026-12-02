@@ -1,0 +1,82 @@
+<!-- ===== TS shell (src/ts/shell.html): the rail of pages down the left, and the pages that lie over the radio ===== -->
+<nav class="ts-nav" id="tsNav" aria-label="TS pages">
+  <button type="button" class="ts-brand" data-go="about" title="About TS · Technically Sound"><img alt="TS" src="data:image/svg+xml;base64,{{TS_ICON_B64}}"><span>TS</span></button>
+  <button type="button" class="ts-navbtn" data-go="radio" aria-current="page" title="The receiver"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg>Radio</button>
+  <button type="button" class="ts-navbtn" data-go="aircraft" title="Aircraft: ADS-B on 1090 MHz"><svg viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.5.8 1.5 1.8V9l7 4v2l-7-2v4.5l2.5 1.8V21L12 20l-4 1v-1.7l2.5-1.8V13l-7 2v-2l7-4V4.3c0-1 .6-1.8 1.5-1.8z"/></svg>Aircraft<span class="ts-badge" id="tsAcBadge" hidden>0</span></button>
+  <button type="button" class="ts-navbtn" data-go="log" title="Logbook (in the radio's side panel)"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Logbook</button>
+  <div class="ts-navsep">Coming</div>
+  <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="mesh" title="Meshtastic (LoRa) receive: coming"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.6 7.4 10.6 16M16.4 7.4 13.4 16M8 6h8"/></svg>Mesh</button>
+  <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="sensors" title="433/915 MHz sensors: coming"><svg viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></svg>Sensors</button>
+  <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="pagers" title="POCSAG pagers: coming"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h6M7 14h10"/></svg>Pagers</button>
+  <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="sondes" title="RS41 radiosondes: coming"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v4M10 21h4l-1-4h-2z"/></svg>Balloons</button>
+  <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="prop" title="Propagation and satellites: coming"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Propag.</button>
+  <div class="ts-navfill"></div>
+  <button type="button" class="ts-navbtn" data-go="roadmap" title="What's done and what's next"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19V5M8 15l3-4 3 2 5-7"/></svg>Roadmap</button>
+  <button type="button" class="ts-navbtn" data-go="help" title="Help and credits (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>Help</button>
+  <button type="button" class="ts-navbtn" data-go="settings" title="Receiver settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  <button type="button" class="ts-navbtn" data-go="about" title="About TS"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>About</button>
+</nav>
+
+<!-- Aircraft: ADS-B on 1090 MHz -->
+<section class="ts-page" id="tsPage-aircraft" hidden aria-labelledby="tsAcTitle">
+  <div class="ts-pagehead">
+    <h1 id="tsAcTitle">Aircraft</h1>
+    <span class="ts-sub" id="tsAcInfo">ADS-B on 1090 MHz</span>
+    <div class="ts-actions">
+      <button type="button" class="ts-btn primary" id="tsAcStart">Listen on 1090 MHz</button>
+      <button type="button" class="ts-btn" id="tsAcZoomOut" title="Zoom out">−</button>
+      <button type="button" class="ts-btn" id="tsAcZoomAuto" title="Fit the aircraft in view" aria-pressed="true">Auto</button>
+      <button type="button" class="ts-btn" id="tsAcZoomIn" title="Zoom in">+</button>
+      <button type="button" class="ts-btn" id="tsAcLabels" aria-pressed="true" title="Flight numbers on the scope">Labels</button>
+      <button type="button" class="ts-btn" id="tsAcCopy" title="Copy the list as text">Copy</button>
+      <button type="button" class="ts-btn" id="tsAcClear" title="Forget every aircraft">Clear</button>
+    </div>
+  </div>
+  <div class="ts-acgrid">
+    <div class="ts-scopewrap"><canvas id="tsAcScope" aria-label="Aircraft around you"></canvas><div class="ts-accard" id="tsAcCard" hidden></div></div>
+    <div class="ts-actable">
+      <table><thead><tr><th>Flight</th><th>ICAO</th><th class="n">Altitude</th><th class="n">kt</th><th class="n">Track</th><th class="n">km</th><th class="n">Brg</th><th class="n">Seen</th></tr></thead>
+      <tbody id="tsAcRows"></tbody></table>
+      <div class="ts-empty" id="tsAcEmpty">No aircraft yet. Press <b>Listen on 1090 MHz</b>: TS powers on the stick, tunes to 1090 MHz and runs it at 2.4 MS/s.
+        Planes send ADS-B many times a second: positions, heights, speeds and flight numbers. A 1090 MHz antenna (a quarter-wave whip is just 6.9 cm), outdoors or high in a window, makes a big difference.
+        Try it without a stick in <a href="?demo">demo mode</a>: pick "1090 MHz ADS-B" in the demo stations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="ts-page" id="tsPage-roadmap" hidden aria-labelledby="tsRoadTitle">
+  <div class="ts-pagehead"><h1 id="tsRoadTitle">Roadmap</h1><span class="ts-sub">Receive-only, in this order. Each decoder runs in your browser, offline, like everything else in TS.</span></div>
+  <div class="ts-road">
+    <div class="ts-card" data-road="adsb"><h3>Aircraft (ADS-B)<span class="ts-pill done">In 1.0</span></h3><div class="ts-freq">1090 MHz · 2.4 MS/s</div>
+      <p>Positions, heights, speeds, flight numbers and squawks, on an offline scope centred on you, with trails. Written for TS from the published formats.</p></div>
+    <div class="ts-card" data-road="mesh"><h3>Meshtastic (LoRa)<span class="ts-pill next">Next</span></h3><div class="ts-freq">906.875 MHz LongFast (US) · SF11, 250 kHz</div>
+      <p>LoRa chirps demodulated from the stick's samples; packets on the default channel decrypted with its public key, and your own channels with keys you add. Listening only: an RTL-SDR can't transmit, and TS won't. A real node can be read over USB or Bluetooth.</p></div>
+    <div class="ts-card" data-road="sensors"><h3>Sensors<span class="ts-pill later">Planned</span></h3><div class="ts-freq">433.92 MHz · 915 MHz (US ISM)</div>
+      <p>Weather stations, thermometers, tyre-pressure sensors and the like (the rtl_433 family of devices), each listed with its readings.</p></div>
+    <div class="ts-card" data-road="pagers"><h3>Pagers (POCSAG)<span class="ts-pill later">Planned</span></h3><div class="ts-freq">512 / 1200 / 2400 baud</div>
+      <p>With a privacy mode on by default: pager messages often carry medical and personal details, and in the US it's illegal to share what you receive (47 U.S.C. 605).</p></div>
+    <div class="ts-card" data-road="sondes"><h3>Weather balloons (RS41)<span class="ts-pill later">Planned</span></h3><div class="ts-freq">400–406 MHz</div>
+      <p>Radiosondes' positions, heights, temperature and battery, from launch to burst, on the same scope as the aircraft.</p></div>
+    <div class="ts-card" data-road="prop"><h3>Logbook, propagation, satellites<span class="ts-pill later">Planned</span></h3><div class="ts-freq">ADIF · NOAA space weather · TLEs</div>
+      <p>The logbook grows ADIF import and export; propagation from NOAA's solar data (when online, cached when not); satellite passes from cached orbits.</p></div>
+    <div class="ts-card" data-road="more"><h3>Also on the list<span class="ts-pill later">Ideas</span></h3><div class="ts-freq">Presenter mode · offline map · install as an app</div>
+      <p>A presenter mode for videos and the classroom (large type, pager text, callsigns and your location blurred); a downloadable offline map for the Docker image; installing TS as an app when it's hosted.</p></div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="ts-page" id="tsPage-about" hidden aria-labelledby="tsAboutTitle">
+  <div class="ts-about"><img alt="" src="data:image/svg+xml;base64,{{TS_ICON_B64}}">
+    <div><div class="ts-name" id="tsAboutTitle">TS<small>Technically Sound · by Jermal Smith (Technically Smith)</small></div>
+      <div class="ts-mono" style="margin-top:10px" id="tsAboutVer">Version {{TS_VERSION}} · {{TS_DATE}} · based on {{UP_NAME}} {{UP_VERSION}}</div></div></div>
+  <p>A radio receiver in a web page. Plug an RTL-SDR into this computer, open TS in Chrome or Edge, and listen: long, medium and short wave, FM, airband, VHF and UHF, digital radio, and dozens of decoders, now with aircraft on 1090 MHz. No install, no account, no internet needed.</p>
+  <div class="ts-facts">
+    <div class="ts-card"><h3>Receive-only</h3><p>TS only listens. It has no transmit code at all, and the RTL-SDR sticks it drives can't transmit anyway.</p></div>
+    <div class="ts-card"><h3>Private by design</h3><p>Everything happens in this browser. TS sends nothing anywhere: the only network requests are the ones you make (Check for updates, an SDRconnect server you set up, a lookup link you click). Settings stay on this computer.</p></div>
+    <div class="ts-card"><h3>A fork of OFFgrid-SDR</h3><p>TS is built on <a href="{{UP_REPO_URL}}" target="_blank" rel="noopener"><b>OFFgrid-SDR</b></a> {{UP_VERSION}}, the single-file browser receiver, whose radio, decoders and design are the heart of it. Thank you to its author. TS adds its look, the page rail, ADS-B and what follows on the roadmap; every change is listed in <code>docs/PATCHES.md</code>.</p></div>
+    <div class="ts-card"><h3>Free software</h3><p>GNU General Public License, version 3 or later, like OFFgrid-SDR. Source, build and Docker image: <a href="{{TS_REPO_URL}}" target="_blank" rel="noopener">{{TS_REPO}}</a>. The parts it includes, and their licences, are credited in Help.</p></div>
+    <div class="ts-card"><h3>Technically Smith</h3><p>Cybersecurity and technology. <a href="https://www.facebook.com/technically.smith" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.linkedin.com/in/jermsmit/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/jermsmit" target="_blank" rel="noopener">GitHub</a></p></div>
+    <div class="ts-card"><h3>Getting started</h3><p>Linux: a udev rule and the DVB driver blacklisted (see <code>docs/linux-setup.md</code>). Windows: Zadig's WinUSB driver. macOS and ChromeOS: nothing. No stick? <a href="?demo">Demo mode</a>.</p></div>
+  </div>
+</section>

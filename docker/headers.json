@@ -1,0 +1,9 @@
+{
+  "_comment": "The security headers TS is served with. Used by tools/serve.mjs, and kept in step with docker/nginx.conf by tests/headers.test.mjs. 'unsafe-eval' and 'unsafe-inline' are needed by the single-file design: OFFgrid-SDR keeps its libraries and WebAssembly decoders inside the page and starts them from there (new Function, blob: workers, data: WASM). connect-src allows the update check (raw.githubusercontent.com) and an SDRconnect server on your network (ws:/wss:).",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: ws: wss: https://raw.githubusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Permissions-Policy": "usb=(self), geolocation=(self), microphone=(), camera=(), payment=(), serial=(), bluetooth=(self)",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Cross-Origin-Resource-Policy": "same-origin"
+}

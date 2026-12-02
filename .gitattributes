@@ -1,0 +1,6 @@
+# Big single-line HTML: keep GitHub and GitHub Desktop from trying to diff it line by line
+upstream/offgrid-sdr/index.html -diff linguist-vendored
+dist/index.html -diff linguist-generated
+upstream/** linguist-vendored
+*.tar.gz binary
+* text=auto eol=lf

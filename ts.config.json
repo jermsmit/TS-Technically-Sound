@@ -1,0 +1,16 @@
+{
+  "name": "TS",
+  "fullName": "TS · Technically Sound",
+  "author": "Jermal Smith (Technically Smith)",
+  "version": "1.0.0",
+  "date": "2026-12-02",
+  "repo": "jermsmit/TS-Technically-Sound",
+  "branch": "main",
+  "upstream": {
+    "name": "OFFgrid-SDR",
+    "version": "3.1",
+    "date": "2026-11-29",
+    "repo": "diddy-boy/OFFgrid-SDR",
+    "sha256": "afb9b79a2e344e1672d67f936a0ed5c0952fdfbec4aed9077f1a6707f806d96f"
+  }
+}

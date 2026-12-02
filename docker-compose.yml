@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# TS with Docker Compose.
+#   docker compose up -d                     http://localhost:8080 on this computer
+#   docker compose --profile https up -d     also https://<this computer's name or IP>:8443 for other devices on your
+#                                            network (USB in the browser needs HTTPS anywhere but localhost). Caddy makes
+#                                            its own certificate; each device trusts it once (see docs/docker.md).
+#   Using Tailscale? Skip the https profile: `tailscale serve --bg 8080` gives a real certificate (docs/docker.md).
+services:
+  ts:
+    build: .
+    image: ghcr.io/jermsmit/ts-technically-sound:latest
+    container_name: ts
+    ports:
+      - "${TS_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  https:
+    profiles: ["https"]
+    image: caddy:2-alpine
+    container_name: ts-https
+    depends_on: [ts]
+    ports:
+      - "${TS_HTTPS_PORT:-8443}:8443"
+    environment:
+      TS_HOST: ${TS_HOST:-localhost}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  caddy-data:
+  caddy-config:
