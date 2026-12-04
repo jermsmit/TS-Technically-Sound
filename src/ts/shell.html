@@ -2,7 +2,8 @@
 <nav class="ts-nav" id="tsNav" aria-label="TS pages">
   <button type="button" class="ts-brand" data-go="about" title="About TS · Technically Sound"><img alt="TS" src="data:image/svg+xml;base64,{{TS_ICON_B64}}"><span>TS</span></button>
   <button type="button" class="ts-navbtn" data-go="radio" aria-current="page" title="The receiver"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg>Radio</button>
-  <button type="button" class="ts-navbtn" data-go="aircraft" title="Aircraft: ADS-B on 1090 MHz"><svg viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.5.8 1.5 1.8V9l7 4v2l-7-2v4.5l2.5 1.8V21L12 20l-4 1v-1.7l2.5-1.8V13l-7 2v-2l7-4V4.3c0-1 .6-1.8 1.5-1.8z"/></svg>Aircraft<span class="ts-badge" id="tsAcBadge" hidden>0</span></button>
+  <button type="button" class="ts-navbtn" data-go="map" title="Map: aircraft (ADS-B), ships (AIS) and APRS stations around you"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v18M3 12h18"/><path d="m15.5 7.5 1.8-1.8"/></svg>Map<span class="ts-badge" id="tsMapBadge" hidden>0</span></button>
+  <button type="button" class="ts-navbtn" data-go="record" title="Recorder: save the stick's raw samples, and play recordings back"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>Record<span class="ts-badge ts-recbadge" id="tsRecBadge" hidden>REC</span></button>
   <button type="button" class="ts-navbtn" data-go="log" title="Logbook (in the radio's side panel)"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Logbook</button>
   <div class="ts-navsep">Coming</div>
   <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="mesh" title="Meshtastic (LoRa) receive: coming"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.6 7.4 10.6 16M16.4 7.4 13.4 16M8 6h8"/></svg>Mesh</button>
@@ -17,29 +18,67 @@
   <button type="button" class="ts-navbtn" data-go="about" title="About TS"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>About</button>
 </nav>
 
-<!-- Aircraft: ADS-B on 1090 MHz -->
-<section class="ts-page" id="tsPage-aircraft" hidden aria-labelledby="tsAcTitle">
+<!-- Map: aircraft, ships and APRS stations -->
+<section class="ts-page" id="tsPage-map" hidden aria-labelledby="tsMapTitle">
   <div class="ts-pagehead">
-    <h1 id="tsAcTitle">Aircraft</h1>
-    <span class="ts-sub" id="tsAcInfo">ADS-B on 1090 MHz</span>
+    <h1 id="tsMapTitle">Map</h1>
+    <span class="ts-sub" id="tsMapInfo">Aircraft, ships and APRS stations around you</span>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="tsAcStart">Listen on 1090 MHz</button>
-      <button type="button" class="ts-btn" id="tsAcZoomOut" title="Zoom out">−</button>
-      <button type="button" class="ts-btn" id="tsAcZoomAuto" title="Fit the aircraft in view" aria-pressed="true">Auto</button>
-      <button type="button" class="ts-btn" id="tsAcZoomIn" title="Zoom in">+</button>
-      <button type="button" class="ts-btn" id="tsAcLabels" aria-pressed="true" title="Flight numbers on the scope">Labels</button>
-      <button type="button" class="ts-btn" id="tsAcCopy" title="Copy the list as text">Copy</button>
-      <button type="button" class="ts-btn" id="tsAcClear" title="Forget every aircraft">Clear</button>
+      <span class="ts-btngroup" role="group" aria-label="Listen on"><span class="ts-grouplabel">Listen</span>
+        <button type="button" class="ts-btn" data-listen="ADSB" title="Aircraft: ADS-B on 1090 MHz (2.4 MS/s)">ADS-B</button><button type="button" class="ts-btn" data-listen="AIS" title="Ships: AIS on 161.975 and 162.025 MHz">AIS</button><button type="button" class="ts-btn" data-listen="APRS" title="Radio amateurs: APRS (144.390 MHz in North America)">APRS</button></span>
+      <span class="ts-btngroup" role="group" aria-label="Show"><span class="ts-grouplabel">Show</span>
+        <button type="button" class="ts-btn" data-layer="air" aria-pressed="true">Aircraft</button><button type="button" class="ts-btn" data-layer="sea" aria-pressed="true">Ships</button><button type="button" class="ts-btn" data-layer="aprs" aria-pressed="true">APRS</button></span>
+      <span class="ts-btngroup" role="group" aria-label="View">
+        <button type="button" class="ts-btn" id="tsMapZoomOut" title="Zoom out">−</button><button type="button" class="ts-btn" id="tsMapZoomAuto" title="Fit everything in view" aria-pressed="true">Auto</button><button type="button" class="ts-btn" id="tsMapZoomIn" title="Zoom in">+</button><button type="button" class="ts-btn" id="tsMapLabels" aria-pressed="true" title="Names on the map">Labels</button></span>
+      <button type="button" class="ts-btn" id="tsMapCopy" title="Copy the list as text">Copy</button>
+      <button type="button" class="ts-btn" id="tsMapClear" title="Forget every aircraft, ship and APRS station heard">Clear</button>
     </div>
   </div>
   <div class="ts-acgrid">
-    <div class="ts-scopewrap"><canvas id="tsAcScope" aria-label="Aircraft around you"></canvas><div class="ts-accard" id="tsAcCard" hidden></div></div>
+    <div class="ts-scopewrap"><canvas id="tsMapScope" aria-label="What's around you"></canvas><div class="ts-accard" id="tsMapCard" hidden></div></div>
     <div class="ts-actable">
-      <table><thead><tr><th>Flight</th><th>ICAO</th><th class="n">Altitude</th><th class="n">kt</th><th class="n">Track</th><th class="n">km</th><th class="n">Brg</th><th class="n">Seen</th></tr></thead>
-      <tbody id="tsAcRows"></tbody></table>
-      <div class="ts-empty" id="tsAcEmpty">No aircraft yet. Press <b>Listen on 1090 MHz</b>: TS powers on the stick, tunes to 1090 MHz and runs it at 2.4 MS/s.
-        Planes send ADS-B many times a second: positions, heights, speeds and flight numbers. A 1090 MHz antenna (a quarter-wave whip is just 6.9 cm), outdoors or high in a window, makes a big difference.
-        Try it without a stick in <a href="?demo">demo mode</a>: pick "1090 MHz ADS-B" in the demo stations.</div>
+      <table><thead><tr><th></th><th>Name</th><th>ID</th><th>Details</th><th class="n">km</th><th class="n">Brg</th><th class="n">Seen</th></tr></thead>
+      <tbody id="tsMapRows"></tbody></table>
+      <div class="ts-empty" id="tsMapEmpty">Nothing with a position yet. Press <b>ADS-B</b>, <b>AIS</b> or <b>APRS</b> under Listen: TS powers on the stick and tunes there.
+        <br><br><b>Aircraft</b> are everywhere and need only a modest antenna (a 1090 MHz quarter-wave whip is 6.9 cm). <b>Ships</b> need you near the coast or a big river, and <b>APRS</b> a 2 m antenna and some local activity.
+        One stick hears one of them at a time: the map keeps what it has heard while you switch.
+        <br><br>No stick? Try <a href="?demo">demo mode</a>: "1090 MHz ADS-B", "161.975 MHz AIS" and "144.800 MHz APRS" in its demo stations all put things on the map.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Recorder: raw samples to a file, and back -->
+<section class="ts-page" id="tsPage-record" hidden aria-labelledby="tsRecTitle">
+  <div class="ts-pagehead"><h1 id="tsRecTitle">Recorder</h1><span class="ts-sub">The stick's raw samples (IQ) to a file, and recordings played back as if they were the stick</span></div>
+  <div class="ts-recgrid">
+    <div class="ts-card">
+      <h2>Record</h2>
+      <p class="ts-recnow" id="tsRecNow">The radio is off: power on and tune to what you want to record.</p>
+      <div class="ts-form">
+        <label>Length <select id="tsRecLen"><option value="10">10 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="300" data-file>5 minutes (to a file)</option><option value="0" data-file>Until I stop it (to a file)</option></select></label>
+        <label>Format <select id="tsRecFmt"><option value="cu8">.cu8: rtl_sdr, rtl_433, SDR++ (smallest)</option><option value="wav">WAV 16-bit: SDR#, SDR++, HDSDR</option></select></label>
+        <label class="ts-check"><input type="checkbox" id="tsRecFile"> Save straight to a file as it records</label>
+      </div>
+      <div class="ts-rowbtns"><button type="button" class="ts-btn ts-recbtn" id="tsRecGo">● Start recording</button><button type="button" class="ts-btn" id="tsRecStop" hidden>■ Stop</button><span class="ts-recprog" id="tsRecProg"></span></div>
+      <p class="ts-note">A recording keeps to the stick's view: its centre frequency and rate (2.4 MS/s is 4.8 MB a second in .cu8, twice that in WAV). Tune first; retuning stops it. Recordings held in memory (without "Save straight to a file") go up to 500 MB.</p>
+    </div>
+    <div class="ts-card">
+      <h2>Play a recording</h2>
+      <div class="ts-form">
+        <label class="ts-file">File <input type="file" id="tsPlayFile" accept=".cu8,.cs8,.cs16,.cf32,.fc32,.wav,.bin,.iq,.raw,.dat"></label>
+        <label>Centre <span class="ts-unit"><input type="number" id="tsPlayF" step="0.001" min="0.1" max="2000" placeholder="MHz"> MHz</span></label>
+        <label>Rate <span class="ts-unit"><input type="number" id="tsPlayRate" step="1" min="225" max="3200" placeholder="kS/s"> kS/s</span></label>
+        <label>Format <select id="tsPlayFmt"><option value="cu8">.cu8 (8-bit unsigned)</option><option value="cs8">.cs8 (8-bit signed)</option><option value="cs16">.cs16 (16-bit signed)</option><option value="cf32">.cf32 (32-bit float)</option><option value="wav">WAV</option></select></label>
+        <label class="ts-check"><input type="checkbox" id="tsPlayLoop" checked> Loop</label>
+      </div>
+      <div class="ts-rowbtns"><button type="button" class="ts-btn primary" id="tsPlayGo">▶ Play</button><button type="button" class="ts-btn" id="tsPlayStop" hidden>■ Stop playback</button><span class="ts-recprog" id="tsPlayProg"></span></div>
+      <p class="ts-note">TS reads the frequency and rate from the file's name where it can (its own, rtl_433's, SDR#'s, SDR++'s and GQRX's names). While it plays, the waterfall, the sound and every decoder work on it as on the live stick; tune within the recording's span. No stick is needed, in any browser.</p>
+    </div>
+    <div class="ts-card ts-wide">
+      <h2>This session's recordings</h2>
+      <table class="ts-rectable"><thead><tr><th>Name</th><th class="n">Centre</th><th class="n">Rate</th><th class="n">Length</th><th class="n">Size</th><th></th></tr></thead><tbody id="tsRecRows"></tbody></table>
+      <div class="ts-empty" id="tsRecEmpty">None yet. Recordings made without "Save straight to a file" stay here until you close the page: download the ones you want to keep.</div>
+      <p class="ts-note"><b>Keep recordings private.</b> A recording holds everything the stick heard across its whole view, other people's transmissions included. Sharing what you've received isn't always legal: in the US, 47 U.S.C. 605 forbids divulging most non-broadcast communications.</p>
     </div>
   </div>
 </section>
@@ -50,6 +89,10 @@
   <div class="ts-road">
     <div class="ts-card" data-road="adsb"><h3>Aircraft (ADS-B)<span class="ts-pill done">In 1.0</span></h3><div class="ts-freq">1090 MHz · 2.4 MS/s</div>
       <p>Positions, heights, speeds, flight numbers and squawks, on an offline scope centred on you, with trails. Written for TS from the published formats.</p></div>
+    <div class="ts-card" data-road="rec"><h3>Recorder and playback<span class="ts-pill done">In 1.1</span></h3><div class="ts-freq">.cu8 · WAV · cs8 · cs16 · cf32</div>
+      <p>The stick's raw samples to a file (rtl_sdr, rtl_433, SDR#, SDR++ and GQRX formats), and any recording played back as if it were the stick: waterfall, sound and every decoder. The way each new decoder gets tested on real signals.</p></div>
+    <div class="ts-card" data-road="map"><h3>Map<span class="ts-pill done">In 1.1</span></h3><div class="ts-freq">ADS-B · AIS · APRS</div>
+      <p>Aircraft, ships and coast stations, and radio amateurs' stations around you, on one offline map with layers. Meshtastic nodes and weather balloons will join it.</p></div>
     <div class="ts-card" data-road="mesh"><h3>Meshtastic (LoRa)<span class="ts-pill next">Next</span></h3><div class="ts-freq">906.875 MHz LongFast (US) · SF11, 250 kHz</div>
       <p>LoRa chirps demodulated from the stick's samples; packets on the default channel decrypted with its public key, and your own channels with keys you add. Listening only: an RTL-SDR can't transmit, and TS won't. A real node can be read over USB or Bluetooth.</p></div>
     <div class="ts-card" data-road="sensors"><h3>Sensors<span class="ts-pill later">Planned</span></h3><div class="ts-freq">433.92 MHz · 915 MHz (US ISM)</div>
@@ -70,7 +113,7 @@
   <div class="ts-about"><img alt="" src="data:image/svg+xml;base64,{{TS_ICON_B64}}">
     <div><div class="ts-name" id="tsAboutTitle">TS<small>Technically Sound · by Jermal Smith (Technically Smith)</small></div>
       <div class="ts-mono" style="margin-top:10px" id="tsAboutVer">Version {{TS_VERSION}} · {{TS_DATE}} · based on {{UP_NAME}} {{UP_VERSION}}</div></div></div>
-  <p>A radio receiver in a web page. Plug an RTL-SDR into this computer, open TS in Chrome or Edge, and listen: long, medium and short wave, FM, airband, VHF and UHF, digital radio, and dozens of decoders, now with aircraft on 1090 MHz. No install, no account, no internet needed.</p>
+  <p>A radio receiver in a web page. Plug an RTL-SDR into this computer, open TS in Chrome or Edge, and listen: long, medium and short wave, FM, airband, VHF and UHF, digital radio, and dozens of decoders, now with aircraft on 1090 MHz, a map of what's around you, and a recorder. No install, no account, no internet needed.</p>
   <div class="ts-facts">
     <div class="ts-card"><h3>Receive-only</h3><p>TS only listens. It has no transmit code at all, and the RTL-SDR sticks it drives can't transmit anyway.</p></div>
     <div class="ts-card"><h3>Private by design</h3><p>Everything happens in this browser. TS sends nothing anywhere: the only network requests are the ones you make (Check for updates, an SDRconnect server you set up, a lookup link you click). Settings stay on this computer.</p></div>

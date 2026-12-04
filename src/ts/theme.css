@@ -105,6 +105,42 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
 .ts-swatch{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:0;}
 @media (max-width: 980px){ .ts-acgrid{grid-template-columns:1fr; height:auto;} .ts-scopewrap{height:62vh;} }
 
+/* the Map page's button groups and list */
+.ts-btngroup{display:inline-flex; align-items:center; gap:4px; padding:3px 4px 3px 8px; border:1px solid var(--ts-edge); border-radius:10px; background:rgba(8,17,31,.6);}
+.ts-btngroup .ts-btn{padding:6px 10px;}
+.ts-grouplabel{font:600 .62rem/1 var(--ts-font); letter-spacing:.12em; text-transform:uppercase; color:#6f88a8; margin-right:2px;}
+.ts-actable td.kind{width:1.6em; text-align:center; font-size:1rem;}
+.ts-actable tr.k-air td.kind{color:#ffd166;} .ts-actable tr.k-sea td.kind{color:#7fe0a8;} .ts-actable tr.k-aprs td.kind{color:#ff8fb8;}
+.ts-actable td:nth-child(4){max-width:22em; overflow:hidden; text-overflow:ellipsis;}
+
+/* the Recorder page */
+.ts-recgrid{display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:16px; max-width:1400px;}
+.ts-recgrid .ts-card h2{margin-top:0;}
+.ts-wide{grid-column:1 / -1;}
+.ts-recnow{margin:0 0 12px; color:var(--ts-ink);}
+.ts-form{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px 14px; margin-bottom:12px;}
+.ts-form label{display:grid; gap:5px; font-size:.82rem; color:var(--ts-ink-dim);}
+.ts-form select, .ts-form input[type=number], .ts-form input[type=file]{font:500 .9rem/1.2 var(--ts-font); color:var(--ts-ink); background:#0a1628; border:1px solid var(--ts-edge-hi); border-radius:8px; padding:7px 9px; width:100%;}
+.ts-form input[type=file]{padding:5px;}
+.ts-form .ts-check{display:flex; align-items:center; gap:8px; color:var(--ts-ink); font-size:.9rem; align-self:end; padding-bottom:6px;}
+.ts-form .ts-file{grid-column:1 / -1;}
+.ts-unit{display:flex; align-items:center; gap:6px; color:var(--ts-ink-dim);}
+.ts-rowbtns{display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
+.ts-recbtn{background:#3a1410; border-color:#a8402c; color:#ffd2c7; font-weight:600;}
+.ts-recbtn:hover{background:#5a1d16;}
+.ts-recbtn:disabled{opacity:.45; cursor:default;}
+.ts-recprog{font-family:var(--digits, ui-monospace); font-size:.86rem; color:var(--ts-cyan);}
+.ts-note{font-size:.84rem !important; color:var(--ts-ink-dim) !important; margin:12px 0 0;}
+.ts-rectable{width:100%; border-collapse:collapse; font-size:.86rem;}
+.ts-rectable th{text-align:left; color:var(--ts-ink-dim); font-weight:600; padding:7px 8px; border-bottom:1px solid var(--ts-edge);}
+.ts-rectable td{padding:7px 8px; border-bottom:1px solid rgba(29,52,86,.55);}
+.ts-rectable .n{text-align:right; font-family:var(--digits, ui-monospace);}
+.ts-rectable .acts{text-align:right; white-space:nowrap;} .ts-rectable .acts .ts-btn{margin-left:6px; text-decoration:none; display:inline-block;}
+.ts-recbadge{background:#ff5a4a !important; color:#fff !important; box-shadow:0 0 8px rgba(255,90,74,.6) !important; font-size:.5rem !important; animation:tsBlink 1.2s steps(2) infinite;}
+.ts-recbadge.play{background:var(--ts-cyan) !important; color:#02131c !important; animation:none;}
+@keyframes tsBlink{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){ .ts-recbadge{animation:none;} }
+
 /* Roadmap and About */
 .ts-road{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:14px;}
 .ts-road .ts-card h3{margin:0 0 4px; font:600 1.05rem/1.2 var(--ts-font);}

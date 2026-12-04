@@ -57,7 +57,7 @@ function renderAdsb(force) {
     const cell = (c, t) => { const e = document.createElement("span"); if (c) e.className = c; e.textContent = t; return e; };
     row.append(cell("", tsAgo(now - a.last)), cell("", a.call || a.hex), cell("n", tsFt(tsAlt(a))), cell("n", a.gs ? Math.round(a.gs) : ""), cell("n", db ? Math.round(db.km) : ""), cell("n", db ? `${db.deg}°` : ""), cell("", tsAdsbWhat(a)));
     row.title = tsAdsbTip(a, me);
-    row.style.cursor = "pointer"; row.onclick = () => { tsAdsb.sel = a.icao; window.TS?.go?.("aircraft"); };
+    row.style.cursor = "pointer"; row.onclick = () => { tsMap.sel = "A" + a.hex; window.TS?.go?.("map"); };
     el2.append(row);
   }
 }
@@ -78,75 +78,10 @@ function tsAdsbCopy() { navigator.clipboard?.writeText(tsAdsbCopyText()).then(()
 function tsAdsbClear() { tsAdsb.trk.clear(); tsAdsb.sel = null; tsAdsb.shownKey = ""; renderAdsb(true); }
 document.getElementById("tsAdsbCopy")?.addEventListener("click", tsAdsbCopy);
 document.getElementById("tsAdsbClear")?.addEventListener("click", tsAdsbClear);
-document.getElementById("tsAdsbMap")?.addEventListener("click", () => window.TS?.go?.("aircraft"));
+document.getElementById("tsAdsbMap")?.addEventListener("click", () => window.TS?.go?.("map"));
 document.getElementById("tsAdsbBig")?.addEventListener("click", e => { const b = document.getElementById("tsAdsbBox"), on = b.classList.toggle("big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
 
-// ---- the scope: aircraft around you on a plain plot (no map tiles, so it works offline), range rings in km and
-// nautical miles, trails, heights by colour. Drawn by the Aircraft page (shell.js) whenever it's on screen.
-const TS_ALT_COL = [[0, "#ffb347"], [8000, "#ffd166"], [18000, "#3ee6e0"], [30000, "#5aa9ff"], [42000, "#c4a8ff"]];
-function tsAltColour(alt) {
-  if (alt === undefined || alt === null) return "#9fb3c8";
-  let c = TS_ALT_COL[0][1]; for (const [a, col] of TS_ALT_COL) if (alt >= a) c = col; return c;
-}
-function tsAdsbScope(cv) {
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--ts-ink-dim").trim() || "#8aa0b8", grid = css.getPropertyValue("--ts-grid").trim() || "rgba(120,170,220,.16)", acc = css.getPropertyValue("--ts-cyan").trim() || "#3ee6e0", hot = css.getPropertyValue("--ts-orange").trim() || "#ff8a3d";
-  const now = Date.now(), me = gridLL(state.myGrid), list = tsAdsb.trk.list().filter(a => a.lat !== undefined);
-  let c = tsAdsb.view.center || me;
-  if (!c && list.length) c = [list.reduce((t, a) => t + a.lat, 0) / list.length, list.reduce((t, a) => t + a.lon, 0) / list.length];
-  const R = Math.min(W, H) / 2 - 18, cx = W / 2, cy = H / 2;
-  if (!c) {
-    g.fillStyle = ink; g.font = "14px var(--ui, system-ui)"; g.textAlign = "center";
-    g.fillText("No aircraft positions yet.", cx, cy - 10); g.fillText("Set your location in Settings → Location to centre the scope on you.", cx, cy + 14);
-    tsAdsb.proj = null; return;
-  }
-  const kx = 111.32 * Math.cos(c[0] * Math.PI / 180), ky = 110.57;
-  let range = tsAdsb.view.range;
-  if (!range) {                                                 // automatic: the nearest nice range that takes in 90% of them
-    const d = list.map(a => Math.hypot((a.lon - c[1]) * kx, (a.lat - c[0]) * ky)).sort((x, y) => x - y);
-    const want = d.length ? d[Math.min(d.length - 1, Math.floor(d.length * 0.9))] * 1.1 : 100;
-    range = [25, 50, 75, 100, 150, 200, 300, 400, 600].find(r => r >= want) || 600;
-  }
-  const px = R / range, P = (lat, lon) => [cx + (lon - c[1]) * kx * px, cy - (lat - c[0]) * ky * px];
-  tsAdsb.proj = { P, list, range };
-  // rings and bearings
-  g.strokeStyle = grid; g.lineWidth = 1; g.fillStyle = ink; g.font = "11px var(--digits, ui-monospace)"; g.textAlign = "left";
-  for (let k = 1; k <= 4; k++) { const r = R * k / 4; g.beginPath(); g.arc(cx, cy, r, 0, 2 * Math.PI); g.stroke(); const km = range * k / 4; g.fillText(`${Math.round(km)} km · ${Math.round(km / 1.852)} nm`, cx + 4, cy - r + 12); }
-  for (let deg = 0; deg < 360; deg += 30) { const a = deg * Math.PI / 180; g.beginPath(); g.moveTo(cx + Math.sin(a) * R * 0.06, cy - Math.cos(a) * R * 0.06); g.lineTo(cx + Math.sin(a) * R, cy - Math.cos(a) * R); g.stroke(); }
-  g.textAlign = "center"; g.fillStyle = ink; for (const [t, a] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]]) { const r = a * Math.PI / 180; g.fillText(t, cx + Math.sin(r) * (R + 10), cy - Math.cos(r) * (R + 10) + 4); }
-  // you
-  if (me) { const [x, y] = P(me[0], me[1]); g.fillStyle = hot; g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 5, y + 4); g.lineTo(x - 5, y + 4); g.closePath(); g.fill(); }
-  // trails, then aircraft
-  for (const a of list) {
-    if (a.trail.length < 2) continue;
-    g.strokeStyle = tsAltColour(tsAlt(a)); g.globalAlpha = 0.35; g.lineWidth = 1.5; g.beginPath();
-    a.trail.forEach(([la, lo], k) => { const [x, y] = P(la, lo); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineTo(...P(a.lat, a.lon)); g.stroke(); g.globalAlpha = 1;
-  }
-  for (const a of list) {
-    const [x, y] = P(a.lat, a.lon); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
-    const stale = now - a.last > 60000, sel = tsAdsb.sel === a.icao, dir = (a.trk ?? a.hdg ?? 0) * Math.PI / 180;
-    g.save(); g.translate(x, y); g.rotate(dir); g.globalAlpha = stale ? 0.35 : 1;
-    g.fillStyle = sel ? hot : tsAltColour(tsAlt(a));
-    g.beginPath(); g.moveTo(0, -9); g.lineTo(6, 7); g.lineTo(0, 3.5); g.lineTo(-6, 7); g.closePath(); g.fill();
-    if (sel) { g.rotate(-dir); g.strokeStyle = hot; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 14, 0, 2 * Math.PI); g.stroke(); }
-    g.restore();
-    if (tsAdsb.view.labels || sel) {
-      g.globalAlpha = stale ? 0.4 : 1; g.textAlign = "left"; g.font = "600 12px var(--ui, system-ui)"; g.fillStyle = sel ? hot : "#e6f1ff";
-      g.fillText(a.call || a.hex, x + 11, y - 2); g.font = "11px var(--digits, ui-monospace)"; g.fillStyle = ink;
-      g.fillText(`${tsFt(tsAlt(a))}${a.gs ? " " + Math.round(a.gs) + "kt" : ""}`, x + 11, y + 11); g.globalAlpha = 1;
-    }
-  }
-  // the key to the colours
-  g.textAlign = "left"; g.font = "11px var(--digits, ui-monospace)"; let lx = 12;
-  for (const [a, col] of TS_ALT_COL) { g.fillStyle = col; g.fillRect(lx, H - 16, 10, 6); g.fillStyle = ink; const t = a ? (a >= 18000 ? `FL${a / 100}` : `${a / 1000}k ft`) : "low"; g.fillText(t, lx + 13, H - 10); lx += g.measureText(t).width + 26; }
-}
-function tsAdsbPick(x, y) {                                    // the aircraft under a click on the scope, if any
-  const p = tsAdsb.proj; if (!p) return null; let best = null, bd = 18;
-  for (const a of p.list) { const [ax, ay] = p.P(a.lat, a.lon), d = Math.hypot(ax - x, ay - y); if (d < bd) { bd = d; best = a; } }
-  return best;
-}
+// (the scope that drew these is now the Map page's, in map.js, with ships and APRS stations beside them)
 
 // ---- the demo's aircraft: six circling the New York area, each sending its position (even and odd in turn) and
 // velocity twice a second and its flight number every five seconds, as real ones do
@@ -205,7 +140,7 @@ function tsAdsbDemoChunk(s, I, Q, t0, n, rate, d, ph0) {
 // ---- what the TS shell (outside this script) may use
 window.TS = Object.assign(window.TS || {}, {
   adsb: {
-    scope: tsAdsbScope, pick: tsAdsbPick, list: tsAdsbList, tip: a => tsAdsbTip(a, gridLL(state.myGrid)), what: tsAdsbWhat, ft: a => tsFt(tsAlt(a)), ago: tsAgo,
+    list: tsAdsbList, tip: a => tsAdsbTip(a, gridLL(state.myGrid)), what: tsAdsbWhat, ft: a => tsFt(tsAlt(a)), ago: tsAgo,
     copy: tsAdsbCopy, clear: tsAdsbClear, view: tsAdsb.view, me: () => gridLL(state.myGrid), dist: a => { const me = gridLL(state.myGrid); return me && a.lat !== undefined ? distBrg(me, [a.lat, a.lon]) : null; },
     get sel() { return tsAdsb.sel; }, set sel(v) { tsAdsb.sel = v; },
     status: () => ({ running, on: tsAdsbOn(), offTune: tsAdsb.offTune, center: tsAdsb.center, dial: curFreq(), hwRate: radio ? radio.getSampleRate() : 0, rate: tsAdsb.rate, msgs: tsAdsb.trk.msgs, count: tsAdsb.trk.ac.size, failed: tsAdsb.failed, demo: !!window.__sdrDemo }),

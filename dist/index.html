@@ -6,7 +6,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TS · Technically Sound</title>
-<meta name="ts-version" content="1.0.0"><meta name="ts-date" content="2026-12-02"><meta name="ts-based-on" content="OFFgrid-SDR 3.1">
+<meta name="ts-version" content="1.1.0"><meta name="ts-date" content="2026-12-02"><meta name="ts-based-on" content="OFFgrid-SDR 3.1">
 <meta name="theme-color" content="#08111f"><meta name="description" content="TS (Technically Sound): a receive-only RTL-SDR receiver in your browser, by Jermal Smith. A fork of OFFgrid-SDR.">
 <meta name="offgrid-version" content="3.1"><meta name="offgrid-date" content="2026-11-29"><!-- the version: change it here for a release (Check for updates reads this line from GitHub) -->
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTAyMjNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYwZTFiIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJnIiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjYikiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWx0ZXI9InVybCgjZykiPjxwYXRoIGQ9Ik05IDE3aDIyTTIwIDE3djMxIi8+PHBhdGggZD0iTTUzIDIwLjVjLTEuOC0zLTUtNC41LTktNC41LTUuMiAwLTguNiAzLTguNiA3IDAgOS40IDE4IDYuNCAxOCAxNS42IDAgNS00LjIgOC40LTkuNiA4LjQtNC4yIDAtNy42LTEuNi05LjYtNC42Ii8+PC9nPjxwYXRoIGQ9Ik04IDU0aDdsMy01IDQgOSAzLjUtNyAyLjUgM2gyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTNkIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTciIHI9IjMuNCIgZmlsbD0iI2ZmOGEzZCIvPjwvc3ZnPg=="><link rel="x-offgrid-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1a18'/%3E%3Cg fill='none' stroke='%23ffb000' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 25 23 58M32 25 41 58M26.5 45h11M25 52h14'/%3E%3Cpath d='M24.5 13.5a10.5 10.5 0 0 0 0 15M39.5 13.5a10.5 10.5 0 0 1 0 15' opacity='.85'/%3E%3Cpath d='M17.5 7a20 20 0 0 0 0 28M46.5 7a20 20 0 0 1 0 28' opacity='.55'/%3E%3C/g%3E%3Ccircle cx='32' cy='21' r='4.5' fill='%23ffb000'/%3E%3C/svg%3E">
@@ -1255,6 +1255,42 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
 .ts-swatch{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:0;}
 @media (max-width: 980px){ .ts-acgrid{grid-template-columns:1fr; height:auto;} .ts-scopewrap{height:62vh;} }
 
+/* the Map page's button groups and list */
+.ts-btngroup{display:inline-flex; align-items:center; gap:4px; padding:3px 4px 3px 8px; border:1px solid var(--ts-edge); border-radius:10px; background:rgba(8,17,31,.6);}
+.ts-btngroup .ts-btn{padding:6px 10px;}
+.ts-grouplabel{font:600 .62rem/1 var(--ts-font); letter-spacing:.12em; text-transform:uppercase; color:#6f88a8; margin-right:2px;}
+.ts-actable td.kind{width:1.6em; text-align:center; font-size:1rem;}
+.ts-actable tr.k-air td.kind{color:#ffd166;} .ts-actable tr.k-sea td.kind{color:#7fe0a8;} .ts-actable tr.k-aprs td.kind{color:#ff8fb8;}
+.ts-actable td:nth-child(4){max-width:22em; overflow:hidden; text-overflow:ellipsis;}
+
+/* the Recorder page */
+.ts-recgrid{display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:16px; max-width:1400px;}
+.ts-recgrid .ts-card h2{margin-top:0;}
+.ts-wide{grid-column:1 / -1;}
+.ts-recnow{margin:0 0 12px; color:var(--ts-ink);}
+.ts-form{display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:10px 14px; margin-bottom:12px;}
+.ts-form label{display:grid; gap:5px; font-size:.82rem; color:var(--ts-ink-dim);}
+.ts-form select, .ts-form input[type=number], .ts-form input[type=file]{font:500 .9rem/1.2 var(--ts-font); color:var(--ts-ink); background:#0a1628; border:1px solid var(--ts-edge-hi); border-radius:8px; padding:7px 9px; width:100%;}
+.ts-form input[type=file]{padding:5px;}
+.ts-form .ts-check{display:flex; align-items:center; gap:8px; color:var(--ts-ink); font-size:.9rem; align-self:end; padding-bottom:6px;}
+.ts-form .ts-file{grid-column:1 / -1;}
+.ts-unit{display:flex; align-items:center; gap:6px; color:var(--ts-ink-dim);}
+.ts-rowbtns{display:flex; flex-wrap:wrap; align-items:center; gap:10px;}
+.ts-recbtn{background:#3a1410; border-color:#a8402c; color:#ffd2c7; font-weight:600;}
+.ts-recbtn:hover{background:#5a1d16;}
+.ts-recbtn:disabled{opacity:.45; cursor:default;}
+.ts-recprog{font-family:var(--digits, ui-monospace); font-size:.86rem; color:var(--ts-cyan);}
+.ts-note{font-size:.84rem !important; color:var(--ts-ink-dim) !important; margin:12px 0 0;}
+.ts-rectable{width:100%; border-collapse:collapse; font-size:.86rem;}
+.ts-rectable th{text-align:left; color:var(--ts-ink-dim); font-weight:600; padding:7px 8px; border-bottom:1px solid var(--ts-edge);}
+.ts-rectable td{padding:7px 8px; border-bottom:1px solid rgba(29,52,86,.55);}
+.ts-rectable .n{text-align:right; font-family:var(--digits, ui-monospace);}
+.ts-rectable .acts{text-align:right; white-space:nowrap;} .ts-rectable .acts .ts-btn{margin-left:6px; text-decoration:none; display:inline-block;}
+.ts-recbadge{background:#ff5a4a !important; color:#fff !important; box-shadow:0 0 8px rgba(255,90,74,.6) !important; font-size:.5rem !important; animation:tsBlink 1.2s steps(2) infinite;}
+.ts-recbadge.play{background:var(--ts-cyan) !important; color:#02131c !important; animation:none;}
+@keyframes tsBlink{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){ .ts-recbadge{animation:none;} }
+
 /* Roadmap and About */
 .ts-road{display:grid; grid-template-columns:repeat(auto-fill, minmax(280px,1fr)); gap:14px;}
 .ts-road .ts-card h3{margin:0 0 4px; font:600 1.05rem/1.2 var(--ts-font);}
@@ -1302,7 +1338,8 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
 <nav class="ts-nav" id="tsNav" aria-label="TS pages">
   <button type="button" class="ts-brand" data-go="about" title="About TS · Technically Sound"><img alt="TS" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTAyMjNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYwZTFiIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJnIiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjYikiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWx0ZXI9InVybCgjZykiPjxwYXRoIGQ9Ik05IDE3aDIyTTIwIDE3djMxIi8+PHBhdGggZD0iTTUzIDIwLjVjLTEuOC0zLTUtNC41LTktNC41LTUuMiAwLTguNiAzLTguNiA3IDAgOS40IDE4IDYuNCAxOCAxNS42IDAgNS00LjIgOC40LTkuNiA4LjQtNC4yIDAtNy42LTEuNi05LjYtNC42Ii8+PC9nPjxwYXRoIGQ9Ik04IDU0aDdsMy01IDQgOSAzLjUtNyAyLjUgM2gyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTNkIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTciIHI9IjMuNCIgZmlsbD0iI2ZmOGEzZCIvPjwvc3ZnPg=="><span>TS</span></button>
   <button type="button" class="ts-navbtn" data-go="radio" aria-current="page" title="The receiver"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg>Radio</button>
-  <button type="button" class="ts-navbtn" data-go="aircraft" title="Aircraft: ADS-B on 1090 MHz"><svg viewBox="0 0 24 24"><path d="M12 2.5c.9 0 1.5.8 1.5 1.8V9l7 4v2l-7-2v4.5l2.5 1.8V21L12 20l-4 1v-1.7l2.5-1.8V13l-7 2v-2l7-4V4.3c0-1 .6-1.8 1.5-1.8z"/></svg>Aircraft<span class="ts-badge" id="tsAcBadge" hidden>0</span></button>
+  <button type="button" class="ts-navbtn" data-go="map" title="Map: aircraft (ADS-B), ships (AIS) and APRS stations around you"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v18M3 12h18"/><path d="m15.5 7.5 1.8-1.8"/></svg>Map<span class="ts-badge" id="tsMapBadge" hidden>0</span></button>
+  <button type="button" class="ts-navbtn" data-go="record" title="Recorder: save the stick's raw samples, and play recordings back"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></svg>Record<span class="ts-badge ts-recbadge" id="tsRecBadge" hidden>REC</span></button>
   <button type="button" class="ts-navbtn" data-go="log" title="Logbook (in the radio's side panel)"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>Logbook</button>
   <div class="ts-navsep">Coming</div>
   <button type="button" class="ts-navbtn soon" data-go="roadmap" data-focus="mesh" title="Meshtastic (LoRa) receive: coming"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7.6 7.4 10.6 16M16.4 7.4 13.4 16M8 6h8"/></svg>Mesh</button>
@@ -1317,29 +1354,67 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
   <button type="button" class="ts-navbtn" data-go="about" title="About TS"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>About</button>
 </nav>
 
-<!-- Aircraft: ADS-B on 1090 MHz -->
-<section class="ts-page" id="tsPage-aircraft" hidden aria-labelledby="tsAcTitle">
+<!-- Map: aircraft, ships and APRS stations -->
+<section class="ts-page" id="tsPage-map" hidden aria-labelledby="tsMapTitle">
   <div class="ts-pagehead">
-    <h1 id="tsAcTitle">Aircraft</h1>
-    <span class="ts-sub" id="tsAcInfo">ADS-B on 1090 MHz</span>
+    <h1 id="tsMapTitle">Map</h1>
+    <span class="ts-sub" id="tsMapInfo">Aircraft, ships and APRS stations around you</span>
     <div class="ts-actions">
-      <button type="button" class="ts-btn primary" id="tsAcStart">Listen on 1090 MHz</button>
-      <button type="button" class="ts-btn" id="tsAcZoomOut" title="Zoom out">−</button>
-      <button type="button" class="ts-btn" id="tsAcZoomAuto" title="Fit the aircraft in view" aria-pressed="true">Auto</button>
-      <button type="button" class="ts-btn" id="tsAcZoomIn" title="Zoom in">+</button>
-      <button type="button" class="ts-btn" id="tsAcLabels" aria-pressed="true" title="Flight numbers on the scope">Labels</button>
-      <button type="button" class="ts-btn" id="tsAcCopy" title="Copy the list as text">Copy</button>
-      <button type="button" class="ts-btn" id="tsAcClear" title="Forget every aircraft">Clear</button>
+      <span class="ts-btngroup" role="group" aria-label="Listen on"><span class="ts-grouplabel">Listen</span>
+        <button type="button" class="ts-btn" data-listen="ADSB" title="Aircraft: ADS-B on 1090 MHz (2.4 MS/s)">ADS-B</button><button type="button" class="ts-btn" data-listen="AIS" title="Ships: AIS on 161.975 and 162.025 MHz">AIS</button><button type="button" class="ts-btn" data-listen="APRS" title="Radio amateurs: APRS (144.390 MHz in North America)">APRS</button></span>
+      <span class="ts-btngroup" role="group" aria-label="Show"><span class="ts-grouplabel">Show</span>
+        <button type="button" class="ts-btn" data-layer="air" aria-pressed="true">Aircraft</button><button type="button" class="ts-btn" data-layer="sea" aria-pressed="true">Ships</button><button type="button" class="ts-btn" data-layer="aprs" aria-pressed="true">APRS</button></span>
+      <span class="ts-btngroup" role="group" aria-label="View">
+        <button type="button" class="ts-btn" id="tsMapZoomOut" title="Zoom out">−</button><button type="button" class="ts-btn" id="tsMapZoomAuto" title="Fit everything in view" aria-pressed="true">Auto</button><button type="button" class="ts-btn" id="tsMapZoomIn" title="Zoom in">+</button><button type="button" class="ts-btn" id="tsMapLabels" aria-pressed="true" title="Names on the map">Labels</button></span>
+      <button type="button" class="ts-btn" id="tsMapCopy" title="Copy the list as text">Copy</button>
+      <button type="button" class="ts-btn" id="tsMapClear" title="Forget every aircraft, ship and APRS station heard">Clear</button>
     </div>
   </div>
   <div class="ts-acgrid">
-    <div class="ts-scopewrap"><canvas id="tsAcScope" aria-label="Aircraft around you"></canvas><div class="ts-accard" id="tsAcCard" hidden></div></div>
+    <div class="ts-scopewrap"><canvas id="tsMapScope" aria-label="What's around you"></canvas><div class="ts-accard" id="tsMapCard" hidden></div></div>
     <div class="ts-actable">
-      <table><thead><tr><th>Flight</th><th>ICAO</th><th class="n">Altitude</th><th class="n">kt</th><th class="n">Track</th><th class="n">km</th><th class="n">Brg</th><th class="n">Seen</th></tr></thead>
-      <tbody id="tsAcRows"></tbody></table>
-      <div class="ts-empty" id="tsAcEmpty">No aircraft yet. Press <b>Listen on 1090 MHz</b>: TS powers on the stick, tunes to 1090 MHz and runs it at 2.4 MS/s.
-        Planes send ADS-B many times a second: positions, heights, speeds and flight numbers. A 1090 MHz antenna (a quarter-wave whip is just 6.9 cm), outdoors or high in a window, makes a big difference.
-        Try it without a stick in <a href="?demo">demo mode</a>: pick "1090 MHz ADS-B" in the demo stations.</div>
+      <table><thead><tr><th></th><th>Name</th><th>ID</th><th>Details</th><th class="n">km</th><th class="n">Brg</th><th class="n">Seen</th></tr></thead>
+      <tbody id="tsMapRows"></tbody></table>
+      <div class="ts-empty" id="tsMapEmpty">Nothing with a position yet. Press <b>ADS-B</b>, <b>AIS</b> or <b>APRS</b> under Listen: TS powers on the stick and tunes there.
+        <br><br><b>Aircraft</b> are everywhere and need only a modest antenna (a 1090 MHz quarter-wave whip is 6.9 cm). <b>Ships</b> need you near the coast or a big river, and <b>APRS</b> a 2 m antenna and some local activity.
+        One stick hears one of them at a time: the map keeps what it has heard while you switch.
+        <br><br>No stick? Try <a href="?demo">demo mode</a>: "1090 MHz ADS-B", "161.975 MHz AIS" and "144.800 MHz APRS" in its demo stations all put things on the map.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Recorder: raw samples to a file, and back -->
+<section class="ts-page" id="tsPage-record" hidden aria-labelledby="tsRecTitle">
+  <div class="ts-pagehead"><h1 id="tsRecTitle">Recorder</h1><span class="ts-sub">The stick's raw samples (IQ) to a file, and recordings played back as if they were the stick</span></div>
+  <div class="ts-recgrid">
+    <div class="ts-card">
+      <h2>Record</h2>
+      <p class="ts-recnow" id="tsRecNow">The radio is off: power on and tune to what you want to record.</p>
+      <div class="ts-form">
+        <label>Length <select id="tsRecLen"><option value="10">10 seconds</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option><option value="300" data-file>5 minutes (to a file)</option><option value="0" data-file>Until I stop it (to a file)</option></select></label>
+        <label>Format <select id="tsRecFmt"><option value="cu8">.cu8: rtl_sdr, rtl_433, SDR++ (smallest)</option><option value="wav">WAV 16-bit: SDR#, SDR++, HDSDR</option></select></label>
+        <label class="ts-check"><input type="checkbox" id="tsRecFile"> Save straight to a file as it records</label>
+      </div>
+      <div class="ts-rowbtns"><button type="button" class="ts-btn ts-recbtn" id="tsRecGo">● Start recording</button><button type="button" class="ts-btn" id="tsRecStop" hidden>■ Stop</button><span class="ts-recprog" id="tsRecProg"></span></div>
+      <p class="ts-note">A recording keeps to the stick's view: its centre frequency and rate (2.4 MS/s is 4.8 MB a second in .cu8, twice that in WAV). Tune first; retuning stops it. Recordings held in memory (without "Save straight to a file") go up to 500 MB.</p>
+    </div>
+    <div class="ts-card">
+      <h2>Play a recording</h2>
+      <div class="ts-form">
+        <label class="ts-file">File <input type="file" id="tsPlayFile" accept=".cu8,.cs8,.cs16,.cf32,.fc32,.wav,.bin,.iq,.raw,.dat"></label>
+        <label>Centre <span class="ts-unit"><input type="number" id="tsPlayF" step="0.001" min="0.1" max="2000" placeholder="MHz"> MHz</span></label>
+        <label>Rate <span class="ts-unit"><input type="number" id="tsPlayRate" step="1" min="225" max="3200" placeholder="kS/s"> kS/s</span></label>
+        <label>Format <select id="tsPlayFmt"><option value="cu8">.cu8 (8-bit unsigned)</option><option value="cs8">.cs8 (8-bit signed)</option><option value="cs16">.cs16 (16-bit signed)</option><option value="cf32">.cf32 (32-bit float)</option><option value="wav">WAV</option></select></label>
+        <label class="ts-check"><input type="checkbox" id="tsPlayLoop" checked> Loop</label>
+      </div>
+      <div class="ts-rowbtns"><button type="button" class="ts-btn primary" id="tsPlayGo">▶ Play</button><button type="button" class="ts-btn" id="tsPlayStop" hidden>■ Stop playback</button><span class="ts-recprog" id="tsPlayProg"></span></div>
+      <p class="ts-note">TS reads the frequency and rate from the file's name where it can (its own, rtl_433's, SDR#'s, SDR++'s and GQRX's names). While it plays, the waterfall, the sound and every decoder work on it as on the live stick; tune within the recording's span. No stick is needed, in any browser.</p>
+    </div>
+    <div class="ts-card ts-wide">
+      <h2>This session's recordings</h2>
+      <table class="ts-rectable"><thead><tr><th>Name</th><th class="n">Centre</th><th class="n">Rate</th><th class="n">Length</th><th class="n">Size</th><th></th></tr></thead><tbody id="tsRecRows"></tbody></table>
+      <div class="ts-empty" id="tsRecEmpty">None yet. Recordings made without "Save straight to a file" stay here until you close the page: download the ones you want to keep.</div>
+      <p class="ts-note"><b>Keep recordings private.</b> A recording holds everything the stick heard across its whole view, other people's transmissions included. Sharing what you've received isn't always legal: in the US, 47 U.S.C. 605 forbids divulging most non-broadcast communications.</p>
     </div>
   </div>
 </section>
@@ -1350,6 +1425,10 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
   <div class="ts-road">
     <div class="ts-card" data-road="adsb"><h3>Aircraft (ADS-B)<span class="ts-pill done">In 1.0</span></h3><div class="ts-freq">1090 MHz · 2.4 MS/s</div>
       <p>Positions, heights, speeds, flight numbers and squawks, on an offline scope centred on you, with trails. Written for TS from the published formats.</p></div>
+    <div class="ts-card" data-road="rec"><h3>Recorder and playback<span class="ts-pill done">In 1.1</span></h3><div class="ts-freq">.cu8 · WAV · cs8 · cs16 · cf32</div>
+      <p>The stick's raw samples to a file (rtl_sdr, rtl_433, SDR#, SDR++ and GQRX formats), and any recording played back as if it were the stick: waterfall, sound and every decoder. The way each new decoder gets tested on real signals.</p></div>
+    <div class="ts-card" data-road="map"><h3>Map<span class="ts-pill done">In 1.1</span></h3><div class="ts-freq">ADS-B · AIS · APRS</div>
+      <p>Aircraft, ships and coast stations, and radio amateurs' stations around you, on one offline map with layers. Meshtastic nodes and weather balloons will join it.</p></div>
     <div class="ts-card" data-road="mesh"><h3>Meshtastic (LoRa)<span class="ts-pill next">Next</span></h3><div class="ts-freq">906.875 MHz LongFast (US) · SF11, 250 kHz</div>
       <p>LoRa chirps demodulated from the stick's samples; packets on the default channel decrypted with its public key, and your own channels with keys you add. Listening only: an RTL-SDR can't transmit, and TS won't. A real node can be read over USB or Bluetooth.</p></div>
     <div class="ts-card" data-road="sensors"><h3>Sensors<span class="ts-pill later">Planned</span></h3><div class="ts-freq">433.92 MHz · 915 MHz (US ISM)</div>
@@ -1369,8 +1448,8 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
 <section class="ts-page" id="tsPage-about" hidden aria-labelledby="tsAboutTitle">
   <div class="ts-about"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMTAyMjNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDYwZTFiIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJnIiB4PSItMzAlIiB5PSItMzAlIiB3aWR0aD0iMTYwJSIgaGVpZ2h0PSIxNjAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjYiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjYikiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utb3BhY2l0eT0iLjM1Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzhkNmZmIiBzdHJva2Utd2lkdGg9IjQuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWx0ZXI9InVybCgjZykiPjxwYXRoIGQ9Ik05IDE3aDIyTTIwIDE3djMxIi8+PHBhdGggZD0iTTUzIDIwLjVjLTEuOC0zLTUtNC41LTktNC41LTUuMiAwLTguNiAzLTguNiA3IDAgOS40IDE4IDYuNCAxOCAxNS42IDAgNS00LjIgOC40LTkuNiA4LjQtNC4yIDAtNy42LTEuNi05LjYtNC42Ii8+PC9nPjxwYXRoIGQ9Ik04IDU0aDdsMy01IDQgOSAzLjUtNyAyLjUgM2gyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY4YTNkIiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBvcGFjaXR5PSIuOSIvPjxjaXJjbGUgY3g9IjIwIiBjeT0iMTciIHI9IjMuNCIgZmlsbD0iI2ZmOGEzZCIvPjwvc3ZnPg==">
     <div><div class="ts-name" id="tsAboutTitle">TS<small>Technically Sound · by Jermal Smith (Technically Smith)</small></div>
-      <div class="ts-mono" style="margin-top:10px" id="tsAboutVer">Version 1.0.0 · 2026-12-02 · based on OFFgrid-SDR 3.1</div></div></div>
-  <p>A radio receiver in a web page. Plug an RTL-SDR into this computer, open TS in Chrome or Edge, and listen: long, medium and short wave, FM, airband, VHF and UHF, digital radio, and dozens of decoders, now with aircraft on 1090 MHz. No install, no account, no internet needed.</p>
+      <div class="ts-mono" style="margin-top:10px" id="tsAboutVer">Version 1.1.0 · 2026-12-02 · based on OFFgrid-SDR 3.1</div></div></div>
+  <p>A radio receiver in a web page. Plug an RTL-SDR into this computer, open TS in Chrome or Edge, and listen: long, medium and short wave, FM, airband, VHF and UHF, digital radio, and dozens of decoders, now with aircraft on 1090 MHz, a map of what's around you, and a recorder. No install, no account, no internet needed.</p>
   <div class="ts-facts">
     <div class="ts-card"><h3>Receive-only</h3><p>TS only listens. It has no transmit code at all, and the RTL-SDR sticks it drives can't transmit anyway.</p></div>
     <div class="ts-card"><h3>Private by design</h3><p>Everything happens in this browser. TS sends nothing anywhere: the only network requests are the ones you make (Check for updates, an SDRconnect server you set up, a lookup link you click). Settings stay on this computer.</p></div>
@@ -1622,7 +1701,7 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
       <!-- TS: the ADS-B box (src/ts/adsb-box.html) -->
       <div class="rdsbox cwbox ft8box aprsbox" id="tsAdsbBox" hidden>
         <div class="rdsmeta cwhead"><span class="cwtag">ADS-B</span><span id="tsAdsbInfo">listening…</span>
-          <button class="cwbtn" id="tsAdsbMap" title="The aircraft on the scope (Aircraft page)">Scope</button><button class="cwbtn" id="tsAdsbBig" aria-pressed="false" title="A taller list">Expand</button><button class="cwbtn" id="tsAdsbCopy" title="Copy the list as text">Copy</button><button class="cwbtn" id="tsAdsbClear" title="Clear the list">Clear</button></div>
+          <button class="cwbtn" id="tsAdsbMap" title="The aircraft on the map (Map page)">Map</button><button class="cwbtn" id="tsAdsbBig" aria-pressed="false" title="A taller list">Expand</button><button class="cwbtn" id="tsAdsbCopy" title="Copy the list as text">Copy</button><button class="cwbtn" id="tsAdsbClear" title="Clear the list">Clear</button></div>
         <div class="aprsrow aprshead"><span>heard</span><span>flight</span><span class="n">altitude</span><span class="n">kt</span><span class="n">km</span><span class="n">brg</span><span>details</span></div>
         <div class="aprslist" id="tsAdsbList"></div>
       </div>
@@ -2104,10 +2183,17 @@ button.lit,.sec button.lit{box-shadow:inset 0 2px 0 var(--acc), 0 0 0 1px color-
     <div class="updlink">Project page: <a href="https://github.com/jermsmit/TS-Technically-Sound" target="_blank" rel="noopener">https://github.com/jermsmit/TS-Technically-Sound</a> (new versions, the README, Docker). Based on <a href="https://github.com/diddy-boy/OFFgrid-SDR" target="_blank" rel="noopener">OFFgrid-SDR</a>.</div>
     <!-- TS: the help panel's opening (src/ts/help-intro.html) -->
     <div class="ts-helpintro">
-      <p><b>TS · Technically Sound</b> 1.0.0 by Jermal Smith (Technically Smith): a receive-only fork of <a href="https://github.com/diddy-boy/OFFgrid-SDR" target="_blank" rel="noopener">OFFgrid-SDR</a> 3.1, restyled, with a rail of pages down the left and ADS-B aircraft decoding. Everything below the line is OFFgrid-SDR's own guide and history, which TS keeps.</p>
+      <p><b>TS · Technically Sound</b> 1.1.0 by Jermal Smith (Technically Smith): a receive-only fork of <a href="https://github.com/diddy-boy/OFFgrid-SDR" target="_blank" rel="noopener">OFFgrid-SDR</a> 3.1, restyled, with a rail of pages down the left and ADS-B aircraft decoding. Everything below the line is OFFgrid-SDR's own guide and history, which TS keeps.</p>
       <p>Project page: <a href="https://github.com/jermsmit/TS-Technically-Sound" target="_blank" rel="noopener">https://github.com/jermsmit/TS-Technically-Sound</a> · the original: <a href="https://github.com/diddy-boy/OFFgrid-SDR" target="_blank" rel="noopener">https://github.com/diddy-boy/OFFgrid-SDR</a></p>
     </div>
-    <h3>New in TS 1.0.0</h3>
+    <h3>New in TS 1.1</h3>
+    <ul>
+      <li><b>Recorder</b> (Record, in the left rail): the stick's raw samples to a file, 10 s to as long as you like, in .cu8 (rtl_sdr, rtl_433, SDR++) or 16-bit WAV (SDR#, SDR++, HDSDR). Saved straight to disk as it records in Chrome and Edge, or held in memory to download.</li>
+      <li><b>Playback:</b> any recording (.cu8, .cs8, .cs16, .cf32, WAV) played as if it were the stick, waterfall, sound and decoders included, looping if you like. The frequency and rate are read from the file's name where it says them. No stick needed, in any browser.</li>
+      <li><b>Map</b> (was Aircraft): aircraft (ADS-B), ships and coast stations (AIS) and APRS stations together, with layers to show or hide, Listen buttons that tune the stick to each, and details and an online lookup for whatever you click.</li>
+      <li>ADS-B can now be chosen from any band under More (in 1.0 it was greyed out on the FM band).</li>
+    </ul>
+    <h3>New in TS 1.0</h3>
     <ul>
       <li><b>Aircraft (ADS-B, 1090 MHz).</b> A new mode, ADS-B, under More: flight numbers, positions, heights, speeds, tracks, climb rates and squawks (7500, 7600 and 7700 flagged). TS tunes to 1090 MHz and runs the stick at 2.4 MS/s. A list in the decoder box, and the <b>Aircraft</b> page: an offline scope centred on your location (Settings → Location), with range rings in km and nautical miles, trails and heights by colour; click an aircraft for its details. Each message's checksum is checked, and single-bit errors are repaired. In the demo: six aircraft circling Newark and JFK on "1090 MHz ADS-B".</li>
       <li><b>The TS look:</b> navy and cyan, with orange for the power key, alerts and you on the scope. OFFgrid-SDR's amber is still in Settings → Display.</li>
@@ -8536,7 +8622,7 @@ function renderAdsb(force) {
     const cell = (c, t) => { const e = document.createElement("span"); if (c) e.className = c; e.textContent = t; return e; };
     row.append(cell("", tsAgo(now - a.last)), cell("", a.call || a.hex), cell("n", tsFt(tsAlt(a))), cell("n", a.gs ? Math.round(a.gs) : ""), cell("n", db ? Math.round(db.km) : ""), cell("n", db ? `${db.deg}°` : ""), cell("", tsAdsbWhat(a)));
     row.title = tsAdsbTip(a, me);
-    row.style.cursor = "pointer"; row.onclick = () => { tsAdsb.sel = a.icao; window.TS?.go?.("aircraft"); };
+    row.style.cursor = "pointer"; row.onclick = () => { tsMap.sel = "A" + a.hex; window.TS?.go?.("map"); };
     el2.append(row);
   }
 }
@@ -8557,75 +8643,10 @@ function tsAdsbCopy() { navigator.clipboard?.writeText(tsAdsbCopyText()).then(()
 function tsAdsbClear() { tsAdsb.trk.clear(); tsAdsb.sel = null; tsAdsb.shownKey = ""; renderAdsb(true); }
 document.getElementById("tsAdsbCopy")?.addEventListener("click", tsAdsbCopy);
 document.getElementById("tsAdsbClear")?.addEventListener("click", tsAdsbClear);
-document.getElementById("tsAdsbMap")?.addEventListener("click", () => window.TS?.go?.("aircraft"));
+document.getElementById("tsAdsbMap")?.addEventListener("click", () => window.TS?.go?.("map"));
 document.getElementById("tsAdsbBig")?.addEventListener("click", e => { const b = document.getElementById("tsAdsbBox"), on = b.classList.toggle("big"); e.currentTarget.setAttribute("aria-pressed", on ? "true" : "false"); });
 
-// ---- the scope: aircraft around you on a plain plot (no map tiles, so it works offline), range rings in km and
-// nautical miles, trails, heights by colour. Drawn by the Aircraft page (shell.js) whenever it's on screen.
-const TS_ALT_COL = [[0, "#ffb347"], [8000, "#ffd166"], [18000, "#3ee6e0"], [30000, "#5aa9ff"], [42000, "#c4a8ff"]];
-function tsAltColour(alt) {
-  if (alt === undefined || alt === null) return "#9fb3c8";
-  let c = TS_ALT_COL[0][1]; for (const [a, col] of TS_ALT_COL) if (alt >= a) c = col; return c;
-}
-function tsAdsbScope(cv) {
-  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
-  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-  const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--ts-ink-dim").trim() || "#8aa0b8", grid = css.getPropertyValue("--ts-grid").trim() || "rgba(120,170,220,.16)", acc = css.getPropertyValue("--ts-cyan").trim() || "#3ee6e0", hot = css.getPropertyValue("--ts-orange").trim() || "#ff8a3d";
-  const now = Date.now(), me = gridLL(state.myGrid), list = tsAdsb.trk.list().filter(a => a.lat !== undefined);
-  let c = tsAdsb.view.center || me;
-  if (!c && list.length) c = [list.reduce((t, a) => t + a.lat, 0) / list.length, list.reduce((t, a) => t + a.lon, 0) / list.length];
-  const R = Math.min(W, H) / 2 - 18, cx = W / 2, cy = H / 2;
-  if (!c) {
-    g.fillStyle = ink; g.font = "14px var(--ui, system-ui)"; g.textAlign = "center";
-    g.fillText("No aircraft positions yet.", cx, cy - 10); g.fillText("Set your location in Settings → Location to centre the scope on you.", cx, cy + 14);
-    tsAdsb.proj = null; return;
-  }
-  const kx = 111.32 * Math.cos(c[0] * Math.PI / 180), ky = 110.57;
-  let range = tsAdsb.view.range;
-  if (!range) {                                                 // automatic: the nearest nice range that takes in 90% of them
-    const d = list.map(a => Math.hypot((a.lon - c[1]) * kx, (a.lat - c[0]) * ky)).sort((x, y) => x - y);
-    const want = d.length ? d[Math.min(d.length - 1, Math.floor(d.length * 0.9))] * 1.1 : 100;
-    range = [25, 50, 75, 100, 150, 200, 300, 400, 600].find(r => r >= want) || 600;
-  }
-  const px = R / range, P = (lat, lon) => [cx + (lon - c[1]) * kx * px, cy - (lat - c[0]) * ky * px];
-  tsAdsb.proj = { P, list, range };
-  // rings and bearings
-  g.strokeStyle = grid; g.lineWidth = 1; g.fillStyle = ink; g.font = "11px var(--digits, ui-monospace)"; g.textAlign = "left";
-  for (let k = 1; k <= 4; k++) { const r = R * k / 4; g.beginPath(); g.arc(cx, cy, r, 0, 2 * Math.PI); g.stroke(); const km = range * k / 4; g.fillText(`${Math.round(km)} km · ${Math.round(km / 1.852)} nm`, cx + 4, cy - r + 12); }
-  for (let deg = 0; deg < 360; deg += 30) { const a = deg * Math.PI / 180; g.beginPath(); g.moveTo(cx + Math.sin(a) * R * 0.06, cy - Math.cos(a) * R * 0.06); g.lineTo(cx + Math.sin(a) * R, cy - Math.cos(a) * R); g.stroke(); }
-  g.textAlign = "center"; g.fillStyle = ink; for (const [t, a] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]]) { const r = a * Math.PI / 180; g.fillText(t, cx + Math.sin(r) * (R + 10), cy - Math.cos(r) * (R + 10) + 4); }
-  // you
-  if (me) { const [x, y] = P(me[0], me[1]); g.fillStyle = hot; g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 5, y + 4); g.lineTo(x - 5, y + 4); g.closePath(); g.fill(); }
-  // trails, then aircraft
-  for (const a of list) {
-    if (a.trail.length < 2) continue;
-    g.strokeStyle = tsAltColour(tsAlt(a)); g.globalAlpha = 0.35; g.lineWidth = 1.5; g.beginPath();
-    a.trail.forEach(([la, lo], k) => { const [x, y] = P(la, lo); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineTo(...P(a.lat, a.lon)); g.stroke(); g.globalAlpha = 1;
-  }
-  for (const a of list) {
-    const [x, y] = P(a.lat, a.lon); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
-    const stale = now - a.last > 60000, sel = tsAdsb.sel === a.icao, dir = (a.trk ?? a.hdg ?? 0) * Math.PI / 180;
-    g.save(); g.translate(x, y); g.rotate(dir); g.globalAlpha = stale ? 0.35 : 1;
-    g.fillStyle = sel ? hot : tsAltColour(tsAlt(a));
-    g.beginPath(); g.moveTo(0, -9); g.lineTo(6, 7); g.lineTo(0, 3.5); g.lineTo(-6, 7); g.closePath(); g.fill();
-    if (sel) { g.rotate(-dir); g.strokeStyle = hot; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 14, 0, 2 * Math.PI); g.stroke(); }
-    g.restore();
-    if (tsAdsb.view.labels || sel) {
-      g.globalAlpha = stale ? 0.4 : 1; g.textAlign = "left"; g.font = "600 12px var(--ui, system-ui)"; g.fillStyle = sel ? hot : "#e6f1ff";
-      g.fillText(a.call || a.hex, x + 11, y - 2); g.font = "11px var(--digits, ui-monospace)"; g.fillStyle = ink;
-      g.fillText(`${tsFt(tsAlt(a))}${a.gs ? " " + Math.round(a.gs) + "kt" : ""}`, x + 11, y + 11); g.globalAlpha = 1;
-    }
-  }
-  // the key to the colours
-  g.textAlign = "left"; g.font = "11px var(--digits, ui-monospace)"; let lx = 12;
-  for (const [a, col] of TS_ALT_COL) { g.fillStyle = col; g.fillRect(lx, H - 16, 10, 6); g.fillStyle = ink; const t = a ? (a >= 18000 ? `FL${a / 100}` : `${a / 1000}k ft`) : "low"; g.fillText(t, lx + 13, H - 10); lx += g.measureText(t).width + 26; }
-}
-function tsAdsbPick(x, y) {                                    // the aircraft under a click on the scope, if any
-  const p = tsAdsb.proj; if (!p) return null; let best = null, bd = 18;
-  for (const a of p.list) { const [ax, ay] = p.P(a.lat, a.lon), d = Math.hypot(ax - x, ay - y); if (d < bd) { bd = d; best = a; } }
-  return best;
-}
+// (the scope that drew these is now the Map page's, in map.js, with ships and APRS stations beside them)
 
 // ---- the demo's aircraft: six circling the New York area, each sending its position (even and odd in turn) and
 // velocity twice a second and its flight number every five seconds, as real ones do
@@ -8684,11 +8705,413 @@ function tsAdsbDemoChunk(s, I, Q, t0, n, rate, d, ph0) {
 // ---- what the TS shell (outside this script) may use
 window.TS = Object.assign(window.TS || {}, {
   adsb: {
-    scope: tsAdsbScope, pick: tsAdsbPick, list: tsAdsbList, tip: a => tsAdsbTip(a, gridLL(state.myGrid)), what: tsAdsbWhat, ft: a => tsFt(tsAlt(a)), ago: tsAgo,
+    list: tsAdsbList, tip: a => tsAdsbTip(a, gridLL(state.myGrid)), what: tsAdsbWhat, ft: a => tsFt(tsAlt(a)), ago: tsAgo,
     copy: tsAdsbCopy, clear: tsAdsbClear, view: tsAdsb.view, me: () => gridLL(state.myGrid), dist: a => { const me = gridLL(state.myGrid); return me && a.lat !== undefined ? distBrg(me, [a.lat, a.lon]) : null; },
     get sel() { return tsAdsb.sel; }, set sel(v) { tsAdsb.sel = v; },
     status: () => ({ running, on: tsAdsbOn(), offTune: tsAdsb.offTune, center: tsAdsb.center, dial: curFreq(), hwRate: radio ? radio.getSampleRate() : 0, rate: tsAdsb.rate, msgs: tsAdsb.trk.msgs, count: tsAdsb.trk.ac.size, failed: tsAdsb.failed, demo: !!window.__sdrDemo }),
     async start() { if (!running) { await powerOn(); for (let k = 0; k < 50 && !running; k++) await new Promise(r => setTimeout(r, 100)); } if (running) chooseMode("ADSB:"); },
+  },
+});
+
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ---- TS: raw sample (IQ) recording formats. No DOM, nothing from the rest of the app: runs in the page (the build
+// pastes it into the main script) and under Node for tests/iq.test.mjs. Everything hangs off TS_IQ.
+//
+// The radio's samples are floats made from the stick's bytes the way webrtlsdr does it: v / 128 - 0.995. A .cu8
+// recording uses the exact inverse, so it plays back at the same levels as the live stick.
+//
+// Formats:  cu8   unsigned 8-bit I,Q  (rtl_sdr, rtl_433 -r, SDR++ raw)      2 bytes a sample
+//           cs8   signed 8-bit I,Q    (HackRF, rtl_433 .cs8)                 2
+//           cs16  signed 16-bit LE    (rtl_433 .cs16, many tools)             4
+//           cf32  float 32-bit LE     (GQRX "_fc.raw", GNU Radio, .cf32)      8
+//           wav   RIFF WAVE, 2 channels, 8/16-bit PCM or 32-bit float (SDR#, SDR++ baseband)
+const TS_IQ = (() => {
+  const BYTES = { cu8: 2, cs8: 2, cs16: 4, cf32: 8 };
+  const LABEL = { cu8: "8-bit unsigned (.cu8)", cs8: "8-bit signed (.cs8)", cs16: "16-bit signed (.cs16)", cf32: "32-bit float (.cf32)", wav: "WAV" };
+
+  // ---------------------------------------------------------------- writing
+  function toCu8(I, Q) {
+    const n = I.length, out = new Uint8Array(2 * n);
+    for (let k = 0; k < n; k++) {
+      let a = Math.round((I[k] + 0.995) * 128), b = Math.round((Q[k] + 0.995) * 128);
+      out[2 * k] = a < 0 ? 0 : a > 255 ? 255 : a; out[2 * k + 1] = b < 0 ? 0 : b > 255 ? 255 : b;
+    }
+    return out;
+  }
+  function toS16(I, Q) {                                        // -> bytes, little-endian (the platform's: every PC is)
+    const n = I.length, out = new Int16Array(2 * n);
+    for (let k = 0; k < n; k++) {
+      let a = Math.round(I[k] * 32767), b = Math.round(Q[k] * 32767);
+      out[2 * k] = a < -32768 ? -32768 : a > 32767 ? 32767 : a; out[2 * k + 1] = b < -32768 ? -32768 : b > 32767 ? 32767 : b;
+    }
+    return new Uint8Array(out.buffer);
+  }
+  // a 44-byte WAV header for 2-channel 16-bit PCM (sizes capped at 4 GB, which is as far as WAV goes)
+  function wavHeader(rate, nSamples) {
+    const data = Math.min(0xffffffff - 36, nSamples * 4), h = new DataView(new ArrayBuffer(44));
+    const s = (o, t) => { for (let k = 0; k < 4; k++) h.setUint8(o + k, t.charCodeAt(k)); };
+    s(0, "RIFF"); h.setUint32(4, 36 + data, true); s(8, "WAVE"); s(12, "fmt "); h.setUint32(16, 16, true);
+    h.setUint16(20, 1, true); h.setUint16(22, 2, true); h.setUint32(24, Math.round(rate), true); h.setUint32(28, Math.round(rate) * 4, true);
+    h.setUint16(32, 4, true); h.setUint16(34, 16, true); s(36, "data"); h.setUint32(40, data, true);
+    return new Uint8Array(h.buffer);
+  }
+  // the name: frequency and rate in the form rtl_433 reads ("_433.920M_250k"), and the SDR# / SDR++ form for WAV
+  // ("_1090000000Hz"), which those programs read back
+  function fileName(f, rate, fmt, date = new Date()) {
+    const t = date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+    const mhz = (f / 1e6).toFixed(3), ks = Math.round(rate / 1000);
+    return fmt === "wav" ? `TS_${t}_${Math.round(f)}Hz_${ks}k_IQ.wav` : `TS_${t}_${mhz}M_${ks}k.${fmt}`;
+  }
+
+  // ---------------------------------------------------------------- reading
+  // what a file's name says: {f, rate, fmt}, any of them null if it doesn't say
+  function parseName(name) {
+    const n = String(name || ""), low = n.toLowerCase(), r = { f: null, rate: null, fmt: null };
+    const ext = (low.match(/\.([a-z0-9]+)$/) || [])[1] || "";
+    if (ext === "wav") r.fmt = "wav"; else if (BYTES[ext]) r.fmt = ext; else if (ext === "fc32") r.fmt = "cf32";
+    else if (/_fc\.raw$/.test(low)) r.fmt = "cf32"; else if (["bin", "iq", "raw", "dat"].includes(ext)) r.fmt = "cu8";
+    let m;
+    if ((m = n.match(/gqrx_\d{8}_\d{6}_(\d{5,})_(\d{4,})_fc\.raw$/i))) { r.f = +m[1]; r.rate = +m[2]; return r; }   // GQRX
+    if ((m = n.match(/(\d{6,11})\s*Hz/i))) r.f = +m[1];                                          // SDR#, SDR++: _1090000000Hz
+    else if ((m = n.match(/(?:^|[_\-\s])(\d{1,4}(?:\.\d+)?)\s*M(?:Hz)?(?=[_\-\s.]|$)/i))) r.f = +m[1] * 1e6;   // rtl_433: _433.92M
+    if ((m = n.match(/(?:^|[_\-\s])(\d{2,5}(?:\.\d+)?)\s*k(?:sps|S\/s|Hz)?(?=[_\-\s.]|$)/i))) r.rate = +m[1] * 1e3;  // _250k, _2400k
+    else if ((m = n.match(/(?:^|[_\-\s])(\d(?:\.\d+)?)\s*M(?:sps|S\/s)(?=[_\-\s.]|$)/i))) r.rate = +m[1] * 1e6;      // _2.4Msps
+    return r;
+  }
+  // a WAV file's header -> {rate, channels, bits, float, offset, bytes} (offset/bytes: the samples), or an error
+  function parseWav(buf) {
+    const v = new DataView(buf), tag = o => String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3));
+    if (buf.byteLength < 12 || tag(0) !== "RIFF" || tag(8) !== "WAVE") return { error: "not a WAV file" };
+    let o = 12, fmt = null;
+    while (o + 8 <= buf.byteLength) {
+      const id = tag(o), size = v.getUint32(o + 4, true), body = o + 8;
+      if (id === "fmt ") {
+        let code = v.getUint16(body, true); const channels = v.getUint16(body + 2, true), rate = v.getUint32(body + 4, true), bits = v.getUint16(body + 14, true);
+        if (code === 0xfffe && size >= 40) code = v.getUint16(body + 24, true);        // (WAVE_FORMAT_EXTENSIBLE: the real format is in its GUID)
+        fmt = { code, channels, rate, bits };
+      } else if (id === "data") {
+        if (!fmt) return { error: "WAV file with its data before its format" };
+        if (fmt.channels !== 2) return { error: `a WAV file with ${fmt.channels} channel(s): an IQ recording has 2` };
+        const ok = (fmt.code === 1 && (fmt.bits === 8 || fmt.bits === 16)) || (fmt.code === 3 && fmt.bits === 32);
+        if (!ok) return { error: `a WAV format TS can't read (code ${fmt.code}, ${fmt.bits}-bit)` };
+        const bytes = Math.min(size === 0xffffffff || size === 0 ? buf.byteLength - body : size, buf.byteLength - body);
+        return { rate: fmt.rate, channels: 2, bits: fmt.bits, float: fmt.code === 3, offset: body, bytes };
+      }
+      o = body + size + (size & 1);
+    }
+    return { error: "WAV file without samples" };
+  }
+  // a reader over a file's bytes: n samples, and fill(first, I, Q, loop) puts samples first.. into I and Q
+  function reader(buf, fmt, offset = 0, bytes = buf.byteLength - offset, wav = null) {
+    let kind = fmt;
+    if (fmt === "wav") kind = wav.float ? "cf32" : wav.bits === 16 ? "cs16" : "wu8";
+    const per = kind === "wu8" ? 2 : BYTES[kind], n = Math.floor(bytes / per);
+    const align = { cs16: 2, cf32: 4 }[kind] || 1;
+    // (typed views need their offset aligned: a WAV with an odd-sized chunk before its data gets a copy)
+    const src = offset % align ? buf.slice(offset, offset + n * per) : buf, at = offset % align ? 0 : offset;
+    const A = kind === "cs16" ? new Int16Array(src, at, 2 * n) : kind === "cf32" ? new Float32Array(src, at, 2 * n) : kind === "cs8" ? new Int8Array(src, at, 2 * n) : new Uint8Array(src, at, 2 * n);
+    const conv = kind === "cu8" ? (x => x / 128 - 0.995) : kind === "wu8" ? (x => (x - 128) / 128) : kind === "cs8" ? (x => x / 128) : kind === "cs16" ? (x => x / 32768) : (x => x);
+    function fill(first, I, Q, loop = true) {
+      const len = I.length;
+      if (!n) { I.fill(0); Q.fill(0); return; }
+      for (let k = 0; k < len; k++) {
+        let j = first + k;
+        if (j >= n) { if (!loop) { I[k] = 0; Q[k] = 0; continue; } j %= n; }
+        I[k] = conv(A[2 * j]); Q[k] = conv(A[2 * j + 1]);
+      }
+    }
+    return { n, fill, kind };
+  }
+  return { BYTES, LABEL, toCu8, toS16, wavHeader, fileName, parseName, parseWav, reader };
+})();
+
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ---- TS: recording the stick's raw samples, and playing a recording back as if it were the stick. Pasted by the build
+// into the main script (after adsb-ui.js), so it uses the receiver's own state: running, radio, hwCenter, hwToDial,
+// powerOn, powerToggle, jumpTo, setStatus, RtlProvider. The formats are in iq-core.js (TS_IQ).
+//
+// Recording: tsIqFeed() sees every block of raw samples (before the DC blocker or demodulator touch them), at the
+// stick's centre and rate, and writes them out: straight to a file as it goes (Chrome's file saving, no size limit
+// but the disk's), or into memory to download afterwards (up to TS_IQ_MEM_MAX).
+// Playback: the library's simulated stick (as demo mode uses) is given a recording to read from instead of made-up
+// signals. The rate and centre are held at the recording's while it plays (curRate and planCenter, patched), so the
+// waterfall, the sound and every decoder work on it as on the live stick.
+const TS_IQ_MEM_MAX = 500e6;                     // (a recording held in memory: 500 MB, about 100 s at 2.4 MS/s in .cu8)
+const tsIq = { rec: null, play: null, recs: [], swapped: false, prevProvider: undefined, busy: false };
+
+function tsIqFeed(b) {
+  const r = tsIq.rec; if (!r || r.done) return;
+  try {
+    const c = hwToDial(b.frequency), rate = radio ? radio.getSampleRate() : 0;
+    if (!r.n) {                                                    // (waiting for the first block at the right centre)
+      if (Math.abs(c - r.f) > 1 || Math.abs(rate - r.rate) > 1) { if (performance.now() - r.t0 > 3000) tsIqStop("The radio didn't settle on the frequency: nothing was recorded"); return; }
+    } else if (Math.abs(c - r.f) > 1 || Math.abs(rate - r.rate) > 1) { tsIqStop("Recording stopped: the radio retuned (a recording keeps to one centre frequency and rate)"); return; }
+    let I = b.I, Q = b.Q;
+    if (r.limit && r.n + I.length > r.limit) { const k = r.limit - r.n; I = I.subarray(0, k); Q = Q.subarray(0, k); }
+    const chunk = r.fmt === "wav" ? TS_IQ.toS16(I, Q) : TS_IQ.toCu8(I, Q);
+    r.n += I.length; r.bytes += chunk.length;
+    if (r.w) r.q = r.q.then(() => r.w.write(chunk)).catch(e => { r.err = e; });
+    else { r.parts.push(chunk); if (r.bytes >= TS_IQ_MEM_MAX) { tsIqStop("Recording stopped at the in-memory limit (500 MB): tick \"Save straight to a file\" for longer ones"); return; } }
+    if (r.limit && r.n >= r.limit) tsIqStop();
+  } catch (e) { console.warn("TS recorder:", e); tsIqStop("Recording stopped by an error: " + (e && e.message || e)); }
+}
+
+// start: opt = { secs (0: until stopped), fmt ("cu8" | "wav"), toFile }
+async function tsIqStart(opt = {}) {
+  if (tsIq.rec) return { ok: false, why: "Already recording" };
+  if (tsIq.play) return { ok: false, why: "A recording is playing: stop it first" };
+  if (!running || !radio) return { ok: false, why: "Power on the radio and tune to what you want to record first" };
+  const f = hwCenter ?? curFreq(), rate = radio.getSampleRate(), fmt = opt.fmt === "wav" ? "wav" : "cu8";
+  const secs = Math.max(0, Number(opt.secs) || 0), name = TS_IQ.fileName(f, rate, fmt);
+  const r = { f, rate, fmt, name, n: 0, bytes: 0, parts: [], w: null, q: Promise.resolve(), t0: performance.now(), started: Date.now(), limit: secs ? Math.round(secs * rate) : 0, done: false };
+  if (!secs && !opt.toFile) return { ok: false, why: "\"Until stopped\" needs \"Save straight to a file\" (an in-memory recording has a size limit)" };
+  if (opt.toFile) {
+    if (!window.showSaveFilePicker) return { ok: false, why: "This browser can't save straight to a file: untick it, and download the recording when it's done" };
+    try {
+      const h = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: fmt === "wav" ? "IQ recording (WAV)" : "IQ recording (.cu8)", accept: { "application/octet-stream": ["." + fmt] } }] });
+      r.w = await h.createWritable(); r.name = h.name || name;
+      if (fmt === "wav") r.q = r.q.then(() => r.w.write(TS_IQ.wavHeader(rate, 0)));
+    } catch (e) { return { ok: false, why: e && e.name === "AbortError" ? "Not recording: no file chosen" : "Couldn't open the file: " + (e && e.message || e) }; }
+  }
+  tsIq.rec = r; setStatus(`Recording ${(f / 1e6).toFixed(3)} MHz at ${(rate / 1e6).toFixed(3)} MS/s${secs ? ` for ${secs} s` : ""}…`);
+  return { ok: true };
+}
+async function tsIqStop(why) {
+  const r = tsIq.rec; if (!r || r.done) return null; r.done = true; tsIq.rec = null;
+  const secs = r.n / (r.rate || 1), entry = { name: r.name, f: r.f, rate: r.rate, fmt: r.fmt, bytes: r.bytes + (r.fmt === "wav" ? 44 : 0), secs, when: r.started, file: !!r.w };
+  try {
+    if (r.w) {
+      await r.q; if (r.err) throw r.err;
+      if (r.fmt === "wav") await r.w.write({ type: "write", position: 0, data: TS_IQ.wavHeader(r.rate, r.n) });
+      await r.w.close();
+    } else if (r.n) {
+      const parts = r.fmt === "wav" ? [TS_IQ.wavHeader(r.rate, r.n), ...r.parts] : r.parts;
+      entry.blob = new Blob(parts, { type: "application/octet-stream" }); entry.url = URL.createObjectURL(entry.blob);
+    }
+  } catch (e) { setStatus("The recording couldn't be finished: " + (e && e.message || e), true); return null; }
+  r.parts = null;
+  if (r.n) tsIq.recs.unshift(entry);
+  setStatus(why || (r.n ? `Recorded ${secs.toFixed(1)} s (${(entry.bytes / 1e6).toFixed(1)} MB)${entry.file ? `, saved as ${entry.name}` : ": download it from the Recorder page"}` : "Nothing was recorded"), !!why && !r.n);
+  return entry;
+}
+
+// ---- playback
+function tsIqProvider() {
+  // (as demo mode does: a half-second buffer in the library's simulated stick, so a busy moment doesn't make it skip)
+  const RT = window.SDRLIB.realtime.RealTimeSource, FB = window.SDRLIB.buffers.Float32RingBuffer;
+  if (!RT.prototype.__bigBuffer) {
+    const orig = RT.prototype.setSampleRate;
+    RT.prototype.setSampleRate = async function (rate) {
+      const r = await orig.call(this, rate);
+      this.I = new FB(Math.max(65536, Math.round(rate / 2))); this.Q = new FB(this.I.capacity);
+      if (this.firstTs !== null) this.lastSampleInBuffer = Math.floor((performance.now() - this.firstTs) * this.sampleRate / 1000);
+      return r;
+    };
+    RT.prototype.__bigBuffer = true;
+  }
+  const gen = (first, rate, center, I, Q) => {
+    const P = tsIq.play;
+    if (!P || Math.abs(rate - P.rate) > 1) { I.fill(0); Q.fill(0); return; }       // (until the rate is the recording's)
+    if (P.base === undefined || first < P.base) P.base = first;                    // (the library counts samples from its start)
+    P.rd.fill(first - P.base, I, Q, P.loop); P.pos = first - P.base + I.length;
+    if (!P.loop && P.pos >= P.rd.n && !P.ended) { P.ended = true; setTimeout(() => setStatus("The recording has ended (tick Loop to play it round again)"), 0); }
+  };
+  return new RtlProvider(new window.SDRLIB.fakertl.FakeRtlDeviceProvider(gen));
+}
+// switch the radio's source: the recording (provider given) or back to the stick (none). A fresh Radio object is made
+// at the next Power on for the new source, as after a lost stick.
+async function tsIqSwap(provider) {
+  if (running) { await powerToggle(); for (let k = 0; k < 40 && running; k++) await new Promise(r => setTimeout(r, 50)); }
+  if (radio) { const old = radio; radio = null; hwCenter = null; try { old.source?.close?.()?.catch?.(() => {}); } catch { } }
+  if (provider) { if (!tsIq.swapped) { tsIq.prevProvider = window.__sdrTestProvider; tsIq.swapped = true; } window.__sdrTestProvider = provider; }
+  else if (tsIq.swapped) { if (tsIq.prevProvider === undefined) delete window.__sdrTestProvider; else window.__sdrTestProvider = tsIq.prevProvider; tsIq.swapped = false; }
+}
+// src: a File or Blob; meta: { name, f, rate, fmt, loop }
+async function tsIqPlay(src, meta = {}) {
+  if (tsIq.busy) return { ok: false, why: "Busy: try again in a moment" };
+  if (tsIq.rec) await tsIqStop();
+  if (src.size > 1.5 * 1073741824) return { ok: false, why: "That recording is over 1.5 GB: too big to play in the browser. Trim it first (for example with sox or inspectrum)" };
+  tsIq.busy = true;
+  try {
+    const name = meta.name || src.name || "recording", guess = TS_IQ.parseName(name);
+    let fmt = meta.fmt || guess.fmt || "cu8", rate = Number(meta.rate) || guess.rate, f = Number(meta.f) || guess.f;
+    const buf = await src.arrayBuffer();
+    let rd;
+    if (fmt === "wav") { const w = TS_IQ.parseWav(buf); if (w.error) return { ok: false, why: `${name}: ${w.error}` }; rate = w.rate; rd = TS_IQ.reader(buf, "wav", w.offset, w.bytes, w); }
+    else rd = TS_IQ.reader(buf, fmt);
+    if (!f || f < 1e5 || f > 2e9) return { ok: false, why: "What frequency was it recorded at? Enter its centre frequency" };
+    if (!rate || rate < 225e3 || rate > 3.2e6) return { ok: false, why: "What rate was it recorded at? Enter it (225 kS/s to 3.2 MS/s)" };
+    if (!rd.n) return { ok: false, why: `${name} has no samples in it` };
+    tsIq.play = { rd, f, rate, fmt, name, loop: meta.loop !== false, pos: 0, base: undefined, started: Date.now(), secs: rd.n / rate };
+    await tsIqSwap(tsIqProvider());
+    await powerOn();
+    jumpTo(f);
+    if (Math.abs(f - ADSB_F) < 0.3e6 && state.modes[state.band] !== "ADSB") chooseMode("ADSB:");     // (a 1090 MHz recording: ADS-B)
+    setStatus(`Playing ${name}: ${(f / 1e6).toFixed(3)} MHz, ${(rate / 1e6).toFixed(3)} MS/s, ${(rd.n / rate).toFixed(1)} s${tsIq.play.loop ? ", looping" : ""}. Stop it on the Recorder page`);
+    return { ok: true };
+  } catch (e) { console.warn("TS playback:", e); tsIq.play = null; return { ok: false, why: "Couldn't play it: " + (e && e.message || e) }; }
+  finally { tsIq.busy = false; }
+}
+async function tsIqPlayStop() {
+  if (!tsIq.play) return;
+  tsIq.play = null; await tsIqSwap(null);
+  setStatus("Playback stopped. Power on to use the stick again");
+}
+
+window.TS = Object.assign(window.TS || {}, {
+  iq: {
+    start: tsIqStart, stop: tsIqStop, play: tsIqPlay, playStop: tsIqPlayStop, parseName: TS_IQ.parseName, fileName: TS_IQ.fileName, LABEL: TS_IQ.LABEL,
+    canSaveToFile: () => typeof window.showSaveFilePicker === "function",
+    status: () => {
+      const r = tsIq.rec, p = tsIq.play;
+      return { running, f: hwCenter ?? curFreq(), rate: radio && running ? radio.getSampleRate() : 0, demo: !!window.__sdrDemo,
+        rec: r ? { name: r.name, secs: r.n / (r.rate || 1), bytes: r.bytes, limit: r.limit / (r.rate || 1), file: !!r.w, fmt: r.fmt, waiting: !r.n } : null,
+        play: p ? { name: p.name, f: p.f, rate: p.rate, pos: (p.pos % p.rd.n) / p.rate, secs: p.secs, loop: p.loop, ended: !!p.ended } : null,
+        recs: tsIq.recs.map(e => ({ name: e.name, f: e.f, rate: e.rate, fmt: e.fmt, bytes: e.bytes, secs: e.secs, file: e.file, url: e.url || null })) };
+    },
+    recording: k => tsIq.recs[k] || null,
+    setLoop: v => { if (tsIq.play) tsIq.play.loop = !!v; },
+  },
+});
+
+// SPDX-License-Identifier: GPL-3.0-or-later
+// ---- TS: the Map page's data and scope. Pasted by the build into the main script after adsb-ui.js and iq-ui.js, so it
+// reads the decoders' own lists: aircraft (tsAdsb, ADS-B), ships and coast stations (ais, OFFgrid-SDR's AIS decoder)
+// and radio amateurs' stations (aprs, OFFgrid-SDR's APRS decoder). Layers can be shown or hidden; later decoders
+// (Meshtastic nodes, weather balloons) join as more layers.
+//
+// The scope is a plain plot around you (Settings -> Location), with range rings in km and nautical miles and bearing
+// lines: no map tiles, so it works offline.
+const tsMap = { layers: { air: true, sea: true, aprs: true }, view: tsAdsb.view, sel: null, proj: null };
+const TS_ALT_COL = [[0, "#ffb347"], [8000, "#ffd166"], [18000, "#3ee6e0"], [30000, "#5aa9ff"], [42000, "#c4a8ff"]];
+const TS_SEA_COL = "#7fe0a8", TS_APRS_COL = "#ff8fb8";
+function tsAltColour(alt) { if (alt === undefined || alt === null) return "#9fb3c8"; let c = TS_ALT_COL[0][1]; for (const [a, col] of TS_ALT_COL) if (alt >= a) c = col; return c; }
+
+// everything with a position, as map items: { kind, id, name, lat, lon, dir, last, ... , src (the decoder's own record) }
+function tsMapItems(all = false) {
+  const out = [], L = tsMap.layers;
+  if (all || L.air) for (const a of tsAdsb.trk.list()) {
+    if (a.lat === undefined) continue;
+    out.push({ kind: "air", id: "A" + a.hex, name: a.call || a.hex, code: a.hex, lat: a.lat, lon: a.lon, dir: a.trk ?? a.hdg, last: a.last, alt: tsAlt(a), speed: a.gs, src: a,
+      what: tsFt(tsAlt(a)) + (a.gs ? ` · ${Math.round(a.gs)} kt` : ""), emerg: ["7500", "7600", "7700"].includes(a.squawk) });
+  }
+  if (all || L.sea) for (const v of ais.ships.values()) {
+    if (v.lat === undefined || Math.abs(v.lat) > 90 || Math.abs(v.lon) > 180) continue;
+    const sog = v.sog !== undefined && v.sog < 1023 ? v.sog / 10 : undefined, cog = v.cog !== undefined && v.cog < 3600 ? v.cog / 10 : undefined;
+    out.push({ kind: "sea", id: "S" + v.mmsi, name: v.name || String(v.mmsi), code: String(v.mmsi), lat: v.lat, lon: v.lon, dir: v.hdg !== undefined && v.hdg < 360 ? v.hdg : cog,
+      last: v.last, speed: sog, fixed: !!(v.aton || v.base), src: v, what: aisWhat(v) + (sog !== undefined && sog >= 0.5 ? ` · ${sog.toFixed(1)} kn` : "") });
+  }
+  if (all || L.aprs) {
+    const by = new Map();
+    for (const r of aprs.list) if (r.lat !== undefined && (!by.has(r.src) || r.t >= by.get(r.src).t)) by.set(r.src, r);
+    for (const r of by.values()) out.push({ kind: "aprs", id: "P" + r.src, name: r.src, code: r.src, lat: r.lat, lon: r.lon, last: r.t, src: r, what: aprsWhat(r) });
+  }
+  return out;
+}
+function tsMapTip(it) {
+  const me = gridLL(state.myGrid), db = me ? distBrg(me, [it.lat, it.lon]) : null;
+  const where = `${Math.abs(it.lat).toFixed(4)}°${it.lat >= 0 ? "N" : "S"} ${Math.abs(it.lon).toFixed(4)}°${it.lon >= 0 ? "E" : "W"}${db ? ` · ${db.km} km (${Math.round(db.km / 1.852)} nm), bearing ${db.deg}°` : ""}`;
+  if (it.kind === "air") return tsAdsbTip(it.src, me) + (tsAdsbWhat(it.src) ? "\n" + tsAdsbWhat(it.src) : "");
+  if (it.kind === "sea") { const v = it.src, flag = aisFlag(v.mmsi);
+    return [`${v.name || "(no name yet)"} · MMSI ${v.mmsi}${flag ? " · " + flag : ""}`, aisWhat(v), aisDetail(v), v.call ? `call sign ${v.call}` : "", v.length ? `${v.length} m long, ${v.beam} m beam` : "", where].filter(Boolean).join("\n"); }
+  const r = it.src, cty = callCountry(r.src);
+  return [`${r.src}${cty ? " · " + cty.name : ""}`, aprsWhat(r), aprsDetail(r), where, `via ${r.path && r.path.length ? r.path.join(", ") : "direct"}`].filter(Boolean).join("\n");
+}
+function tsMapLink(it) {                                     // an online lookup, for the details card (only if clicked)
+  if (it.kind === "air") return [`https://globe.adsbexchange.com/?icao=${it.src.hex.toLowerCase()}`, "ADS-B Exchange"];
+  if (it.kind === "sea") return [`https://www.marinetraffic.com/en/ais/details/ships/mmsi:${it.src.mmsi}`, "MarineTraffic"];
+  return [`https://aprs.fi/#!call=a%2F${encodeURIComponent(it.src.src)}`, "aprs.fi"];
+}
+function tsMapScope(cv) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return;
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue("--ts-ink-dim").trim() || "#8aa0b8", grid = css.getPropertyValue("--ts-grid").trim() || "rgba(120,170,220,.16)", hot = css.getPropertyValue("--ts-orange").trim() || "#ff8a3d";
+  const now = Date.now(), me = gridLL(state.myGrid), items = tsMapItems();
+  let c = tsMap.view.center || me;
+  // (no location set: the middle of the biggest group, so that aircraft over New York and ships off Liverpool, say, don't
+  //  put the middle of the map in the Atlantic with neither in view)
+  if (!c && items.length) {
+    const near = (a, b) => Math.hypot(a.lat - b.lat, (a.lon - b.lon) * Math.cos(a.lat * Math.PI / 180)) < 4;     // (about 450 km)
+    let best = items, bn = 0;
+    for (const a of items) { const g = items.filter(b => near(a, b)); if (g.length > bn) { bn = g.length; best = g; } }
+    c = [best.reduce((t, a) => t + a.lat, 0) / best.length, best.reduce((t, a) => t + a.lon, 0) / best.length];
+  }
+  const R = Math.min(W, H) / 2 - 18, cx = W / 2, cy = H / 2;
+  if (!c) {
+    g.fillStyle = ink; g.font = "14px var(--ui, system-ui)"; g.textAlign = "center";
+    g.fillText("Nothing with a position yet.", cx, cy - 10); g.fillText("Listen on ADS-B, AIS or APRS above. Set your location (Settings → Location) to centre the map on you.", cx, cy + 14);
+    tsMap.proj = null; return;
+  }
+  const kx = 111.32 * Math.cos(c[0] * Math.PI / 180), ky = 110.57;
+  let range = tsMap.view.range;
+  if (!range) {
+    const d = items.map(a => Math.hypot((a.lon - c[1]) * kx, (a.lat - c[0]) * ky)).filter(v => v < 900).sort((x, y) => x - y);
+    const want = d.length ? d[Math.min(d.length - 1, Math.floor(d.length * 0.9))] * 1.1 : 100;
+    range = [10, 25, 50, 75, 100, 150, 200, 300, 400, 600].find(r => r >= want) || 600;
+  }
+  const px = R / range, P = (lat, lon) => [cx + (lon - c[1]) * kx * px, cy - (lat - c[0]) * ky * px];
+  tsMap.proj = { P, items, range };
+  g.strokeStyle = grid; g.lineWidth = 1; g.fillStyle = ink; g.font = "11px var(--digits, ui-monospace)"; g.textAlign = "left";
+  for (let k = 1; k <= 4; k++) { const r = R * k / 4; g.beginPath(); g.arc(cx, cy, r, 0, 2 * Math.PI); g.stroke(); const km = range * k / 4; g.fillText(`${km < 10 ? km.toFixed(1) : Math.round(km)} km · ${Math.round(km / 1.852)} nm`, cx + 4, cy - r + 12); }
+  for (let deg = 0; deg < 360; deg += 30) { const a = deg * Math.PI / 180; g.beginPath(); g.moveTo(cx + Math.sin(a) * R * 0.06, cy - Math.cos(a) * R * 0.06); g.lineTo(cx + Math.sin(a) * R, cy - Math.cos(a) * R); g.stroke(); }
+  g.textAlign = "center"; for (const [t, a] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]]) { const r = a * Math.PI / 180; g.fillText(t, cx + Math.sin(r) * (R + 10), cy - Math.cos(r) * (R + 10) + 4); }
+  if (me) { const [x, y] = P(me[0], me[1]); g.fillStyle = hot; g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 5, y + 4); g.lineTo(x - 5, y + 4); g.closePath(); g.fill(); }
+  // aircraft trails
+  for (const it of items) {
+    if (it.kind !== "air" || it.src.trail.length < 2) continue;
+    g.strokeStyle = tsAltColour(it.alt); g.globalAlpha = 0.35; g.lineWidth = 1.5; g.beginPath();
+    it.src.trail.forEach(([la, lo], k) => { const [x, y] = P(la, lo); k ? g.lineTo(x, y) : g.moveTo(x, y); }); g.lineTo(...P(it.lat, it.lon)); g.stroke(); g.globalAlpha = 1;
+  }
+  for (const it of items) {
+    const [x, y] = P(it.lat, it.lon); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
+    const stale = now - it.last > (it.kind === "air" ? 60000 : 600000), sel = tsMap.sel === it.id, col = sel ? hot : it.kind === "air" ? tsAltColour(it.alt) : it.kind === "sea" ? TS_SEA_COL : TS_APRS_COL;
+    g.save(); g.translate(x, y); g.globalAlpha = stale ? 0.35 : 1; g.fillStyle = col; g.strokeStyle = col;
+    if (it.kind === "air") { g.rotate((it.dir ?? 0) * Math.PI / 180); g.beginPath(); g.moveTo(0, -9); g.lineTo(6, 7); g.lineTo(0, 3.5); g.lineTo(-6, 7); g.closePath(); g.fill(); g.rotate(-(it.dir ?? 0) * Math.PI / 180); }
+    else if (it.kind === "sea") {
+      if (it.fixed) { g.beginPath(); g.rect(-4, -4, 8, 8); g.lineWidth = 2; g.stroke(); }
+      else { if (it.dir !== undefined) g.rotate(it.dir * Math.PI / 180); g.beginPath(); g.moveTo(0, -9); g.lineTo(4.5, -2); g.lineTo(4.5, 7); g.lineTo(-4.5, 7); g.lineTo(-4.5, -2); g.closePath(); g.fill(); if (it.dir !== undefined) g.rotate(-it.dir * Math.PI / 180); }
+    } else { g.beginPath(); g.arc(0, 0, 6, 0, 2 * Math.PI); g.lineWidth = 2; g.stroke(); g.beginPath(); g.arc(0, 0, 2, 0, 2 * Math.PI); g.fill(); }
+    if (sel) { g.strokeStyle = hot; g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 14, 0, 2 * Math.PI); g.stroke(); }
+    g.restore();
+    if (tsMap.view.labels || sel) {
+      g.globalAlpha = stale ? 0.4 : 1; g.textAlign = "left"; g.font = "600 12px var(--ui, system-ui)"; g.fillStyle = sel ? hot : it.emerg ? "#ff8f80" : "#e6f1ff";
+      g.fillText(it.name, x + 11, y - 2); g.font = "11px var(--digits, ui-monospace)"; g.fillStyle = ink; g.fillText(it.what.slice(0, 34), x + 11, y + 11); g.globalAlpha = 1;
+    }
+  }
+  // the key
+  g.textAlign = "left"; g.font = "11px var(--digits, ui-monospace)"; let lx = 12; const ky2 = H - 16;
+  const key = (col, t, shape) => { g.fillStyle = col; g.strokeStyle = col; if (shape === "o") { g.beginPath(); g.arc(lx + 5, ky2 + 3, 4, 0, 2 * Math.PI); g.lineWidth = 1.6; g.stroke(); } else g.fillRect(lx, ky2, 10, 6); g.fillStyle = ink; g.fillText(t, lx + 13, ky2 + 6); lx += g.measureText(t).width + 26; };
+  if (tsMap.layers.air) for (const [a, col] of TS_ALT_COL) key(col, a ? (a >= 18000 ? `FL${a / 100}` : `${a / 1000}k ft`) : "low");
+  if (tsMap.layers.sea) key(TS_SEA_COL, "ships");
+  if (tsMap.layers.aprs) key(TS_APRS_COL, "APRS", "o");
+}
+function tsMapPick(x, y) {
+  const p = tsMap.proj; if (!p) return null; let best = null, bd = 18;
+  for (const it of p.items) { const [ax, ay] = p.P(it.lat, it.lon), d = Math.hypot(ax - x, ay - y); if (d < bd) { bd = d; best = it; } }
+  return best;
+}
+const TS_LISTEN = { ADSB: "ADSB:", AIS: "AIS:", APRS: "APRS:" };
+async function tsMapListen(which) {
+  const key = TS_LISTEN[which]; if (!key) return;
+  if (!running) { await powerOn(); for (let k = 0; k < 50 && !running; k++) await new Promise(r => setTimeout(r, 100)); }
+  if (running) chooseMode(key);
+}
+function tsMapClear() { tsAdsb.trk.clear(); ais.ships.clear(); ais.shownKey = ""; aprs.list.length = 0; aprs.shownKey = ""; tsMap.sel = null; renderAdsb(true); }
+function tsMapCopy() {
+  const me = gridLL(state.myGrid);
+  const t = tsMapItems().map(it => { const db = me ? distBrg(me, [it.lat, it.lon]) : null;
+    return `${({ air: "aircraft", sea: "ship", aprs: "APRS" })[it.kind].padEnd(9)} ${it.name.padEnd(20)} ${it.code.padEnd(10)} ${it.lat.toFixed(4)} ${it.lon.toFixed(4)}  ${db ? `${db.km} km ${db.deg}°` : ""}  ${it.what}`; }).join("\n");
+  navigator.clipboard?.writeText(t).then(() => setStatus("Map list copied"), () => setStatus("Couldn't copy: the browser said no", true));
+}
+
+window.TS = Object.assign(window.TS || {}, {
+  map: {
+    scope: tsMapScope, pick: tsMapPick, items: tsMapItems, tip: tsMapTip, link: tsMapLink, listen: tsMapListen, clear: tsMapClear, copy: tsMapCopy,
+    layers: tsMap.layers, view: tsMap.view, ago: tsAgo,
+    get sel() { return tsMap.sel; }, set sel(v) { tsMap.sel = v; },
+    dist: it => { const me = gridLL(state.myGrid); return me ? distBrg(me, [it.lat, it.lon]) : null; },
+    status: () => ({ running, mode: state.modes[state.band], adsb: tsAdsb.trk.ac.size, ships: ais.ships.size, aprs: new Set(aprs.list.map(r => r.src)).size, offTune: tsAdsb.offTune, msgs: tsAdsb.trk.msgs, demo: !!window.__sdrDemo, playing: !!tsIq.play }),
   },
 });
 
@@ -9540,7 +9963,7 @@ const DEMO_TOUR = [
   { group: "wx", f: 162.475e6, mode: "NBFM", chip: "WX3", label: "162.475 MHz weather radio", what: "NOAA Weather Radio (simulated), channel WX3: a forecast, and every 40 seconds a warning with its SAME code (three bursts of data tones), the 1050 Hz alert tone and the spoken message. The Weather alerts box shows what it is, the counties and how long it lasts: a Severe Thunderstorm Warning, then a Tornado Watch." },
   { group: "air", f: 131.55e6, mode: "ACARS", label: "131.550 MHz ACARS", what: "ACARS: aircraft text messages. Four short bursts every 30 seconds (a report from an aircraft, the ground's reply, a weather message and a ground station beacon), listed bottom left." },
   { group: "air", f: 136.975e6, mode: "VDL2", label: "136.975 MHz VDL2", what: "VDL2: aircraft datalink, the digital successor to ACARS. Every 30 seconds: a position report from an aircraft and the ground's acknowledgement on 136.975 MHz, an aircraft's report on 136.675, network data on 136.775, and a weather request on 136.975: every channel in view is decoded at once, and the buttons filter the list." },
-  { group: "air", f: 1090e6, mode: "ADSB", label: "1090 MHz ADS-B", what: "ADS-B (TS): six aircraft circling Newark and JFK, each sending its position and velocity twice a second and its flight number every 5 s. Open the Aircraft page (left rail) for the scope." },
+  { group: "air", f: 1090e6, mode: "ADSB", label: "1090 MHz ADS-B", what: "ADS-B (TS): six aircraft circling Newark and JFK, each sending its position and velocity twice a second and its flight number every 5 s. Open the Map page (left rail) to see them around you." },
   { group: "vhf", f: 161.975e6, mode: "AIS", label: "161.975 MHz AIS", what: "AIS: ships in Liverpool Bay (a cargo ship, the pilot, a tanker at anchor, a yacht), a light vessel and a coast station, on both channels." },
   { group: "vhf", f: 144.8e6, mode: "APRS", label: "144.800 MHz APRS", what: "APRS: a car, a weather station, a message, a digipeater, a repeater, a walker and a balloon, one every 8 seconds." },
   { group: "dsc", f: 8414.5e3, mode: "DSC", label: "8414.5 kHz DSC", what: "DSC: a safety call to all ships, then a distress call (sinking), each about 6 seconds, repeating. The DSC box lists who called whom." },
@@ -16042,7 +16465,7 @@ function createRadio() {
       if (pan.on) panFeed(b);
       else { { const I = b.I; let z = 0, n = 0; for (let i = 0; i < I.length; i += 64) { n++; if (I[i] === 0 && b.Q[i] === 0) z++; }      // (from 2.3: a mostly-zero block, logged)
           if (n && z > n * 0.5 && !sdrcLiteOn() && (window.__zeroBlocks = (window.__zeroBlocks || 0) + 1) <= 30) diagEv("zero block", { zeros: Math.round(100 * z / n) + "%", n: I.length, f: Math.round(hwToDial(b.frequency)) }); }
-        aisFeed(b); tsAdsbFeed(b); vdlFeed(b); drmFeed(b); dabFeed(b);  // (AIS, DRM and DAB work on the raw samples too: the demodulator shifts them in place)
+        aisFeed(b); tsAdsbFeed(b); tsIqFeed(b); vdlFeed(b); drmFeed(b); dabFeed(b);  // (AIS, DRM and DAB work on the raw samples too: the demodulator shifts them in place)
         monFeedP(b);                                     // (from 2.4: the Signal Monitor, from its own spectrum)
         if (Number(state.wfBufSecs) > 0 && !scan.quiet && !sdrcLiteOn()) wfbStore(b);     // (Lite: no samples to keep)
         chain.receiveSamples(b); if (document.hidden) hiddenRow(); }
@@ -16220,7 +16643,7 @@ function passbandHalf() {
 //  inside, the stick's own centre spike still clear of the passband, a band view's whole band still in view. Where it
 //  can't (10 m crosses 28.8 MHz itself) nothing changes. Other sticks lose nothing by it)
 function planCenter(f, centre = false) {
-  const p = planCenter0(f, centre); if (p.kind === "dab" || p.kind === "adsb") return p;
+  const p = planCenter0(f, centre); if (p.kind === "dab" || p.kind === "adsb" || p.kind === "file") return p;
   const pk = v4Park(f, p, centre); if (pk) return pk;          // (from 2.5, on trial: a V4 on 10 m above 28.8 MHz)
   if (f >= HF_SWITCH) return p;
   const rate = curRate(), top = HF_SWITCH - 20e3 - rate / 2;            // (the highest centre whose span stays under 28.8 MHz)
@@ -16254,6 +16677,7 @@ function diagEvOnce(k, o) { const n = Math.round(o.centre / 1e4); if (diagEvOnce
 function planCenter0(f, centre = false) {
   // DAB: the multiplex, 1.536 MHz wide, exactly in the middle of the stick's 2.048 MHz (its centre carrier is empty,
   // so the stick's spike there does no harm; to one side, part of the multiplex would fall outside)
+  if (tsIq.play) return { center: tsIq.play.f, kind: "file" };       // (TS: a recording playing)
   if (state.modes[state.band] === "DAB") return { center: Math.round(f), kind: "dab" };
   if (state.modes[state.band] === "ADSB") return { center: Math.round(f), kind: "adsb" };      // (TS)
   // DC spike goes between broadcast channels: use the channel spacing, not a fine SSB step
@@ -16375,7 +16799,7 @@ const wideChip = () => { if (state.band !== "SW" || state.swBand === null) retur
   const [, lo, hi] = SW_BANDS[state.swBand], span = (hi - lo) * 1e3; return span > 0.9 * state.rate && span <= 0.9 * 2.4e6; };
 // (from 2.4: the wide views, 6-10 MHz, only through SDRconnect: an RTL stick is never asked for more than 2.4 MHz)
 const rateCap = r => state.source === "sdrconnect" && !window.__sdrDemo ? r : Math.min(r, 2.4e6);
-const curRate = () => state.modes[state.band] === "ADSB" ? rateCap(2.4e6) : state.modes[state.band] === "DAB" ? 2048000 : scan.mode ? SCAN_RATE : wideChip() ? Math.max(rateCap(state.rate), 2.4e6) : state.lowPower ? 1.024e6 : rateCap(state.rate);   // (Low-power: half the samples)
+const curRate = () => tsIq.play ? tsIq.play.rate : state.modes[state.band] === "ADSB" ? rateCap(2.4e6) : state.modes[state.band] === "DAB" ? 2048000 : scan.mode ? SCAN_RATE : wideChip() ? Math.max(rateCap(state.rate), 2.4e6) : state.lowPower ? 1.024e6 : rateCap(state.rate);   // (Low-power: half the samples)
 let rateBusy = false;
 // Only restarts the stick when the rate it needs has actually changed: entering or leaving 2 m or a
 // 2 MHz airband section. An ordinary band change (49 m -> 41 m, say) never gets as far as a restart,
@@ -16958,7 +17382,7 @@ const AM_MODES = [   // [mode, SAM sideband, label, caption, tooltip]
   ["DRM",  "",     "DRM",   "Digital radio on long, medium and short wave: the station's name, settings and sound.", "DRM (Digital Radio Mondiale): digital broadcasts on long, medium and short wave, a flat block about 10 kHz wide. Tune to its centre: TS reads the station's name, its language and audio type, and the signal's settings within a few seconds, then plays the sound (about 5 seconds behind: DRM spreads each moment over up to 2 seconds so that it survives fading)."],
   ["DAB",  "",     "DAB",   "Digital radio on VHF (Band III): the multiplex's stations, listed bottom left.", "DAB and DAB+: digital radio on VHF Band III (174-240 MHz). Each channel (5A to 13F) carries a multiplex of several stations: choose DAB under the band chips' DAB group, or tune a channel's centre, and the stations are listed bottom left to pick from. DAB+ (HE-AAC) and the original DAB (MP2) both play."],
   ["AIS",  "",     "AIS",   "Ships' names, positions, courses and destinations.", "AIS: ships' automatic identification, on both marine channels at once (161.975 and 162.025 MHz). Every ship sends its position, speed, course and heading every few seconds, and its name, call sign, type, size and destination every few minutes; coast stations, buoys and many yachts send too. Each vessel shows once, updated as it's heard, with its distance and bearing; hover for its details. Works best near the coast or a big river, with an antenna up high."],
-  ["ADSB", "",     "ADS-B", "Aircraft on 1090 MHz: flight numbers, positions, heights.", "ADS-B: aircraft's automatic broadcasts on 1090 MHz, several a second: flight number, position, height, speed, track, climb rate and squawk. TS tunes to 1090 MHz, runs the stick at 2.4 MS/s and lists them bottom left; the Aircraft page (left rail) shows them on a scope around you."],
+  ["ADSB", "",     "ADS-B", "Aircraft on 1090 MHz: flight numbers, positions, heights.", "ADS-B: aircraft's automatic broadcasts on 1090 MHz, several a second: flight number, position, height, speed, track, climb rate and squawk. TS tunes to 1090 MHz, runs the stick at 2.4 MS/s and lists them bottom left; the Map page (left rail) shows them around you."],
   ["APRS", "",     "APRS",  "Radio amateurs' positions, weather and messages on VHF.", "APRS: radio amateurs' position reports (cars, walkers, balloons), weather stations, messages and status reports, sent as short 1200-baud data bursts on one VHF frequency for each region (144.800 MHz in Europe, 144.390 in North America, 145.175 in Australia; the list in the box has the others). Choosing APRS goes to the one for your location. Each station shows with its distance and bearing, speed and heading, and weather in °C, km/h and hPa."],
   ["WSPR", "",     "WSPR",  "Weak beacons: who your station can hear, decoded every 2 minutes.", "WSPR: radio amateurs' weak beacons (callsign, locator and power), sent in 2-minute slots on fixed frequencies (14.0956, 7.0386, 10.1387 MHz and others, USB) and decoded far below what you can hear. Each decode shows the station's country, distance and power. Choosing WSPR goes to 20 m unless you're on a WSPR frequency already. If your stick is off frequency, the box says so and offers to correct it."],
   ["FT4", "",      "FT4",   "Fast ham digital mode (contests): decodes every 7.5 s, listed bottom left.", "FT4: FT8's faster sibling, used for contests and quick contacts (7.0475, 14.080, 21.140, 3.575 MHz and others, USB). Every 7.5 seconds it decodes everyone in the passband and lists them bottom left, like FT8. It shares FT8's clock correction, so it works offline too. Choosing FT4 stays on the frequency you're on."],
@@ -17031,7 +17455,7 @@ function modeOk(key) {                         // can this mode be used where we
   // (from 3.1: and DRM+, in the VHF bands DRM+ is used in: Band I and II, 47-108 MHz (the FM band among them), and Band III)
   if (key === "DRM:") { const f = curFreq(); return f < 30e6 || (f >= 47e6 && f <= 108e6) || (f >= 174e6 && f <= 240e6) ? { ok: true } : { ok: false, why: "DRM is on long, medium and short wave (below 30 MHz), and DRM+ on VHF (47-108 MHz and 174-240 MHz)" }; }
   if (key === "DAB:") return curFreq() >= 174e6 && curFreq() <= 240e6 ? { ok: true } : { ok: false, why: "DAB is on VHF Band III, 174-240 MHz: choose a channel in the band chips' DAB group" };
-  if (key === "FAX:" || key === "ACARS:" || key === "VDL2:" || key === "WSPR:" || key === "TIME:" || key === "APRS:" || key === "AIS:") return { ok: true };
+  if (key === "FAX:" || key === "ACARS:" || key === "VDL2:" || key === "WSPR:" || key === "TIME:" || key === "APRS:" || key === "AIS:" || key === "ADSB:") return { ok: true };
   if (fmBand) return { ok: false, why: "The FM broadcast band is FM only" };
   if (key === "FT8:" || key === "FT4:") return { ok: true };     // always offered: away from shortwave, choosing it tunes to a fax station (chooseMode)
   if (key === "RTTY:") return swHf ? { ok: true } : { ok: false, why: "Shortwave only (below 30 MHz)" };
@@ -21250,13 +21674,16 @@ startFrameLoop();
 <script>
 // SPDX-License-Identifier: GPL-3.0-or-later
 // ---- TS shell: the rail of pages and the pages themselves. A plain script, outside the receiver's own module; it
-// reaches the receiver only through window.TS (set up by adsb-ui.js inside it) and the receiver's own buttons.
+// reaches the receiver only through window.TS (set up inside it by adsb-ui.js, iq-ui.js and map.js) and the receiver's
+// own buttons.
 (() => {
   const $ = id => document.getElementById(id);
-  const pages = ["aircraft", "roadmap", "about"];
+  const pages = ["map", "record", "roadmap", "about"];
+  const ALIAS = { aircraft: "map" };                            // (1.0's Aircraft page is the Map page now)
   let current = "radio", raf = 0;
 
   function go(name, opt = {}) {
+    name = ALIAS[name] || name;
     if (name === "help") { $("helpBtn")?.click(); return; }
     if (name === "settings") { $("setBtn")?.click(); return; }
     if (name === "log") {                                       // OFFgrid-SDR's logbook, in the radio's side panel
@@ -21267,88 +21694,148 @@ startFrameLoop();
     current = name;
     for (const p of pages) { const el = $("tsPage-" + p); if (el) el.hidden = p !== name; }
     document.querySelectorAll(".ts-navbtn").forEach(b => {
-      const on = b.dataset.go === name && (name !== "roadmap" || !b.classList.contains("soon"));
+      const on = (ALIAS[b.dataset.go] || b.dataset.go) === name && (name !== "roadmap" || !b.classList.contains("soon"));
       if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
     document.querySelectorAll(".ts-road .ts-card").forEach(c => c.classList.toggle("focus", !!opt.focus && c.dataset.road === opt.focus));
     if (opt.focus) document.querySelector(`.ts-road [data-road="${opt.focus}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
     try { history.replaceState(null, "", name === "radio" ? location.pathname + location.search : `${location.pathname}${location.search}#${name}`); } catch { }
-    if (name === "aircraft") loop(); else cancelAnimationFrame(raf);
-  }
-  document.getElementById("tsNav")?.addEventListener("click", e => {
-    const b = e.target.closest("[data-go]"); if (!b) return;
-    go(b.dataset.go, { focus: b.dataset.focus });
-  });
-  document.addEventListener("keydown", e => {                   // Escape: back to the radio
-    if (e.key === "Escape" && current !== "radio" && !document.querySelector("dialog[open]")) go("radio");
-  });
-
-  // ---------------------------------------------------------------- Aircraft page
-  const A = () => window.TS?.adsb;
-  let lastRows = 0;
-  function loop() {
     cancelAnimationFrame(raf);
+    if (name === "map") mapLoop();
+    if (name === "record") recRender();
+  }
+  $("tsNav")?.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go, { focus: b.dataset.focus }); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && current !== "radio" && !document.querySelector("dialog[open]")) go("radio"); });
+
+  // ---------------------------------------------------------------- Map page
+  const M = () => window.TS?.map;
+  const KIND = { air: ["✈", "Aircraft"], sea: ["⛴", "Ship"], aprs: ["◎", "APRS station"] };
+  let lastRows = 0;
+  function mapLoop() {
     const tick = () => {
-      if (current !== "aircraft") return;
-      const a = A(); if (a) { a.scope($("tsAcScope")); const now = performance.now(); if (now - lastRows > 700) { lastRows = now; rows(); } }
+      if (current !== "map") return;
+      const m = M(); if (m) { m.scope($("tsMapScope")); const now = performance.now(); if (now - lastRows > 700) { lastRows = now; mapRows(); } }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
   }
-  function rows() {
-    const a = A(); if (!a) return;
-    const st = a.status(), list = a.list(), tb = $("tsAcRows"), now = Date.now();
-    $("tsAcInfo").textContent = !st.running ? "The radio is off" : !st.on ? "The radio is on another mode" : st.offTune ? "Centre the view on 1090 MHz" :
-      `${list.length} aircraft · ${list.filter(x => x.lat !== undefined).length} with positions · ${st.msgs.toLocaleString()} messages · ${(st.rate / 1e6 || 2.4).toFixed(1)} MS/s${st.demo ? " · demo" : ""}`;
-    $("tsAcStart").hidden = st.running && st.on;
-    $("tsAcEmpty").hidden = list.length > 0;
+  function mapRows() {
+    const m = M(); if (!m) return;
+    const st = m.status(), items = m.items(), tb = $("tsMapRows"), now = Date.now();
+    const on = { ADSB: "ADS-B", AIS: "AIS", APRS: "APRS" }[st.mode];
+    $("tsMapInfo").textContent = (!st.running ? "The radio is off · " : on ? `Listening: ${on}${st.mode === "ADSB" && st.offTune ? " (centre the view on 1090 MHz)" : ""}${st.playing ? " (from a recording)" : ""} · ` : "Listening to something else · ") +
+      `${st.adsb} aircraft · ${st.ships} ships · ${st.aprs} APRS stations${st.demo ? " · demo" : ""}`;
+    document.querySelectorAll("[data-listen]").forEach(b => b.setAttribute("aria-pressed", st.running && st.mode === b.dataset.listen ? "true" : "false"));
+    $("tsMapEmpty").hidden = items.length > 0;
+    items.sort((a, b) => b.last - a.last);
     tb.textContent = "";
-    for (const x of list) {
-      const tr = document.createElement("tr"), d = a.dist(x);
-      tr.className = (now - x.last > 60000 ? "stale " : "") + (a.sel === x.icao ? "sel " : "") + (["7500", "7600", "7700"].includes(x.squawk) ? "emerg" : "");
+    for (const it of items) {
+      const tr = document.createElement("tr"), d = m.dist(it), stale = now - it.last > (it.kind === "air" ? 60000 : 600000);
+      tr.className = (stale ? "stale " : "") + (m.sel === it.id ? "sel " : "") + (it.emerg ? "emerg" : "") + ` k-${it.kind}`;
       const td = (t, c) => { const e = document.createElement("td"); if (c) e.className = c; e.textContent = t; return e; };
-      tr.append(td(x.call || "—", "call"), td(x.hex), td(a.ft(x), "n"), td(x.gs ? Math.round(x.gs) : "", "n"), td(x.trk !== undefined ? Math.round(x.trk) + "°" : "", "n"),
-        td(d ? d.km : "", "n"), td(d ? d.deg + "°" : "", "n"), td(a.ago(now - x.last), "n"));
-      tr.title = a.tip(x);
-      tr.onclick = () => { a.sel = a.sel === x.icao ? null : x.icao; card(); rows(); };
+      const k = td(KIND[it.kind][0], "kind"); k.title = KIND[it.kind][1];
+      tr.append(k, td(it.name, "call"), td(it.code), td(it.what), td(d ? d.km : "", "n"), td(d ? d.deg + "°" : "", "n"), td(m.ago(now - it.last), "n"));
+      tr.title = m.tip(it);
+      tr.onclick = () => { m.sel = m.sel === it.id ? null : it.id; mapCard(); mapRows(); };
       tb.append(tr);
     }
-    card();
-    const badge = $("tsAcBadge"); if (badge) { badge.hidden = !list.length; badge.textContent = list.length; }
+    mapCard();
   }
-  function card() {
-    const a = A(), c = $("tsAcCard"); if (!a || !c) return;
-    const x = a.list().find(v => v.icao === a.sel);
-    if (!x) { c.hidden = true; return; }
+  function mapCard() {
+    const m = M(), c = $("tsMapCard"); if (!m || !c) return;
+    const it = m.items(true).find(v => v.id === m.sel);
+    if (!it) { c.hidden = true; return; }
     c.hidden = false; c.textContent = "";
-    const b = document.createElement("b"); b.textContent = x.call || x.hex; c.append(b);
-    c.append(document.createTextNode(a.tip(x) + (a.what(x) ? "\n" + a.what(x) : "")));
-    const p = document.createElement("div"); p.style.marginTop = "6px";
-    const l = document.createElement("a"); l.href = `https://globe.adsbexchange.com/?icao=${x.hex.toLowerCase()}`; l.target = "_blank"; l.rel = "noopener noreferrer"; l.textContent = "Look it up on ADS-B Exchange ↗ (online)";
-    p.append(l); c.append(p);
+    const b = document.createElement("b"); b.textContent = `${KIND[it.kind][0]} ${it.name}`; c.append(b);
+    c.append(document.createTextNode(m.tip(it)));
+    const [url, site] = m.link(it), p = document.createElement("div"), l = document.createElement("a"); p.style.marginTop = "6px";
+    l.href = url; l.target = "_blank"; l.rel = "noopener noreferrer"; l.textContent = `Look it up on ${site} ↗ (online)`; p.append(l); c.append(p);
   }
-  $("tsAcScope")?.addEventListener("click", e => {
-    const a = A(); if (!a) return; const r = e.currentTarget.getBoundingClientRect(), hit = a.pick(e.clientX - r.left, e.clientY - r.top);
-    a.sel = hit ? hit.icao : null; card(); rows();
-  });
-  $("tsAcScope")?.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.25 : 0.8); }, { passive: false });
+  $("tsMapScope")?.addEventListener("click", e => { const m = M(); if (!m) return; const r = e.currentTarget.getBoundingClientRect(), hit = m.pick(e.clientX - r.left, e.clientY - r.top); m.sel = hit ? hit.id : null; mapCard(); mapRows(); });
+  $("tsMapScope")?.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.25 : 0.8); }, { passive: false });
   const RANGES = [10, 25, 50, 75, 100, 150, 200, 300, 400, 600];
   function zoom(f) {
-    const a = A(); if (!a) return; const v = a.view, cur = v.range || 100;
-    const next = f > 1 ? RANGES.find(r => r > cur) || 600 : [...RANGES].reverse().find(r => r < cur) || 10;
-    v.range = next; $("tsAcZoomAuto").setAttribute("aria-pressed", "false");
+    const m = M(); if (!m) return; const v = m.view, cur = v.range || 100;
+    v.range = f > 1 ? RANGES.find(r => r > cur) || 600 : [...RANGES].reverse().find(r => r < cur) || 10; $("tsMapZoomAuto").setAttribute("aria-pressed", "false");
   }
-  $("tsAcZoomIn")?.addEventListener("click", () => zoom(0.8));
-  $("tsAcZoomOut")?.addEventListener("click", () => zoom(1.25));
-  $("tsAcZoomAuto")?.addEventListener("click", e => { const a = A(); if (!a) return; a.view.range = 0; e.currentTarget.setAttribute("aria-pressed", "true"); });
-  $("tsAcLabels")?.addEventListener("click", e => { const a = A(); if (!a) return; a.view.labels = !a.view.labels; e.currentTarget.setAttribute("aria-pressed", a.view.labels ? "true" : "false"); });
-  $("tsAcCopy")?.addEventListener("click", () => A()?.copy());
-  $("tsAcClear")?.addEventListener("click", () => { A()?.clear(); rows(); });
-  $("tsAcStart")?.addEventListener("click", async () => { const a = A(); if (!a) return; try { await a.start(); } catch (e) { console.warn(e); } rows(); });
-  setInterval(() => { if (current !== "aircraft") { const a = A(); if (!a) return; const n = a.list().length, b = $("tsAcBadge"); if (b) { b.hidden = !n; b.textContent = n; } } }, 2000);
+  $("tsMapZoomIn")?.addEventListener("click", () => zoom(0.8));
+  $("tsMapZoomOut")?.addEventListener("click", () => zoom(1.25));
+  $("tsMapZoomAuto")?.addEventListener("click", e => { const m = M(); if (!m) return; m.view.range = 0; e.currentTarget.setAttribute("aria-pressed", "true"); });
+  $("tsMapLabels")?.addEventListener("click", e => { const m = M(); if (!m) return; m.view.labels = !m.view.labels; e.currentTarget.setAttribute("aria-pressed", m.view.labels ? "true" : "false"); });
+  $("tsMapCopy")?.addEventListener("click", () => M()?.copy());
+  $("tsMapClear")?.addEventListener("click", () => { M()?.clear(); mapRows(); });
+  document.querySelectorAll("[data-layer]").forEach(b => b.addEventListener("click", () => { const m = M(); if (!m) return; const k = b.dataset.layer; m.layers[k] = !m.layers[k]; b.setAttribute("aria-pressed", m.layers[k] ? "true" : "false"); mapRows(); }));
+  document.querySelectorAll("[data-listen]").forEach(b => b.addEventListener("click", async () => { const m = M(); if (!m) return; try { await m.listen(b.dataset.listen); } catch (e) { console.warn(e); } mapRows(); }));
+
+  // ---------------------------------------------------------------- Recorder page
+  const Q = () => window.TS?.iq;
+  const mb = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1e3)) + " kB";   // (decimal, as disks are sold)
+  const tm = s => { s = Math.max(0, s); const m = Math.floor(s / 60); return m ? `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}` : s.toFixed(1) + " s"; };
+  let recShown = "";
+  function recRender() {
+    const q = Q(); if (!q) return;
+    const st = q.status(), fileOk = q.canSaveToFile();
+    const rec = st.rec, play = st.play;
+    $("tsRecNow").textContent = play ? `A recording is playing (${play.name}): stop it to record from the stick.` : !st.running ? "The radio is off: power on and tune to what you want to record." :
+      `Ready to record: ${(st.f / 1e6).toFixed(3)} MHz centre, ${(st.rate / 1e6).toFixed(3)} MS/s (${mb(st.rate * 2)} a second in .cu8)${st.demo ? ". In demo mode this records the simulated signals" : ""}.`;
+    const file = $("tsRecFile"); file.disabled = !fileOk; if (!fileOk) { file.checked = false; file.parentElement.title = "This browser can't save straight to a file (Chrome and Edge on a computer can)"; }
+    const len = $("tsRecLen"), needFile = len.selectedOptions[0]?.hasAttribute("data-file");
+    if (needFile && !file.checked && fileOk) file.checked = true;
+    $("tsRecGo").hidden = !!rec; $("tsRecStop").hidden = !rec; $("tsRecGo").disabled = !st.running || !!play;
+    $("tsRecProg").textContent = rec ? (rec.waiting ? "Starting…" : `● ${tm(rec.secs)}${rec.limit ? " of " + tm(rec.limit) : ""} · ${mb(rec.bytes)}${rec.file ? " · saving to " + rec.name : ""}`) : "";
+    $("tsPlayGo").hidden = !!play; $("tsPlayStop").hidden = !play;
+    $("tsPlayProg").textContent = play ? `▶ ${play.name} · ${tm(play.pos)} of ${tm(play.secs)}${play.loop ? " · looping" : play.ended ? " · ended" : ""}` : "";
+    const key = JSON.stringify(st.recs.map(r => r.name + r.bytes));
+    if (key !== recShown) {
+      recShown = key; const tb = $("tsRecRows"); tb.textContent = "";
+      st.recs.forEach((r, k) => {
+        const tr = document.createElement("tr"), td = (t, c) => { const e = document.createElement("td"); if (c) e.className = c; e.textContent = t; return e; };
+        tr.append(td(r.name, "call"), td((r.f / 1e6).toFixed(3) + " MHz", "n"), td((r.rate / 1e3).toFixed(0) + " kS/s", "n"), td(tm(r.secs), "n"), td(mb(r.bytes), "n"));
+        const act = document.createElement("td"); act.className = "acts";
+        if (r.url) { const a = document.createElement("a"); a.className = "ts-btn"; a.href = r.url; a.download = r.name; a.textContent = "Download"; act.append(a);
+          const p = document.createElement("button"); p.className = "ts-btn"; p.type = "button"; p.textContent = "Play";
+          p.onclick = async () => { const e = q.recording(k); if (!e) return; const res = await q.play(e.blob, { name: e.name, f: e.f, rate: e.rate, fmt: e.fmt, loop: $("tsPlayLoop").checked }); if (!res.ok) say(res.why); recRender(); }; act.append(p); }
+        else act.append(document.createTextNode("saved to your computer"));
+        tr.append(act); tb.append(tr);
+      });
+      $("tsRecEmpty").hidden = st.recs.length > 0;
+    }
+    const badge = $("tsRecBadge"); if (badge) { badge.hidden = !rec && !play; badge.textContent = rec ? "REC" : "PLAY"; badge.classList.toggle("play", !rec && !!play); }
+  }
+  const say = t => { const s = $("statusText"); if (s) s.textContent = t; $("tsPlayProg").textContent = t; };
+  $("tsRecLen")?.addEventListener("change", recRender);
+  $("tsRecGo")?.addEventListener("click", async () => {
+    const q = Q(); if (!q) return;
+    const res = await q.start({ secs: Number($("tsRecLen").value), fmt: $("tsRecFmt").value, toFile: $("tsRecFile").checked });
+    if (!res.ok) $("tsRecProg").textContent = res.why; else recRender();
+  });
+  $("tsRecStop")?.addEventListener("click", async () => { await Q()?.stop(); recRender(); });
+  $("tsPlayFile")?.addEventListener("change", e => {
+    const f = e.target.files[0], q = Q(); if (!f || !q) return;
+    const g = q.parseName(f.name);
+    if (g.f) $("tsPlayF").value = (g.f / 1e6).toFixed(6).replace(/\.?0+$/, ""); if (g.rate) $("tsPlayRate").value = Math.round(g.rate / 1000);
+    if (g.fmt) $("tsPlayFmt").value = g.fmt;
+    $("tsPlayProg").textContent = `${f.name}: ${mb(f.size)}${g.f ? "" : " · enter its centre frequency"}${g.rate || g.fmt === "wav" ? "" : " · enter its rate"}`;
+  });
+  $("tsPlayGo")?.addEventListener("click", async () => {
+    const q = Q(), f = $("tsPlayFile").files[0]; if (!q) return;
+    if (!f) { $("tsPlayProg").textContent = "Choose a recording first"; return; }
+    $("tsPlayProg").textContent = "Loading…";
+    const res = await q.play(f, { name: f.name, f: Number($("tsPlayF").value) * 1e6, rate: Number($("tsPlayRate").value) * 1e3, fmt: $("tsPlayFmt").value, loop: $("tsPlayLoop").checked });
+    if (!res.ok) $("tsPlayProg").textContent = res.why; recRender();
+  });
+  $("tsPlayStop")?.addEventListener("click", async () => { await Q()?.playStop(); recRender(); });
+  $("tsPlayLoop")?.addEventListener("change", e => Q()?.setLoop(e.target.checked));
+
+  // ---------------------------------------------------------------- badges, kept up to date whatever page is showing
+  setInterval(() => {
+    const m = M(); if (m) { const n = m.items(true).length, b = $("tsMapBadge"); if (b) { b.hidden = !n; b.textContent = n; } }
+    const q = Q(); if (q) { const st = q.status(), b = $("tsRecBadge"); if (b) { b.hidden = !st.rec && !st.play; b.textContent = st.rec ? "REC" : "PLAY"; b.classList.toggle("play", !st.rec && !!st.play); } }
+    if (current === "record") recRender();
+  }, 500);
 
   window.TS = Object.assign(window.TS || {}, { go });
-  const h = location.hash.slice(1); if (pages.includes(h)) setTimeout(() => go(h), 0);
+  const h = ALIAS[location.hash.slice(1)] || location.hash.slice(1); if (pages.includes(h)) setTimeout(() => go(h), 0);
 })();
 
 </script>

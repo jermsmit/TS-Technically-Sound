@@ -4,10 +4,10 @@ Aircraft broadcast **ADS-B** on 1090 MHz several times a second: their flight nu
 
 ## Using it
 
-- **From the rail:** open **Aircraft** and press **Listen on 1090 MHz**. TS powers on the stick, tunes to exactly 1090 MHz and runs it at **2.4 MS/s**.
-- **From the radio:** choose **ADS-B** under **More**. Aircraft are listed bottom left; **Scope** opens the Aircraft page.
+- **From the rail:** open **Map** and press **ADS-B** under Listen. TS powers on the stick, tunes to exactly 1090 MHz and runs it at **2.4 MS/s**.
+- **From the radio:** choose **ADS-B** under **More** (from any band). Aircraft are listed bottom left; **Map** opens the Map page.
 - **Set your location** (Settings → Location) to centre the scope on you and get distances and bearings.
-- **Click** an aircraft, on the scope or in the table, for its details and an online lookup link.
+- **Click** an aircraft, on the map or in the list, for its details and an online lookup link.
 - **Zoom** with + / − or the mouse wheel; **Auto** fits the aircraft in view.
 
 **Demo mode** (`index.html?demo`) has a "1090 MHz ADS-B" station: six aircraft circling Newark and JFK.
@@ -39,7 +39,8 @@ Gain: start at automatic, then try a fixed gain a little below the maximum if st
 - **2.4 MS/s is the rate to use.** At 2.0 or 2.048 MS/s (an SDRplay RSP through SDRconnect) a 0.5 µs pulse is about one sample wide and smears into the gaps, so it works but catches fewer messages.
 - Not decoded yet: surface (on the ground) positions, the old 100 ft "Gillham" altitude format, Mode A/C, and Comm-B (BDS) data.
 - No multilateration (MLAT): that needs a network of receivers.
-- The scope has no map underneath (range rings and bearings only) so that it works offline. An offline map is on the roadmap.
+- The Map page has no map underneath (range rings and bearings only) so that it works offline. An offline map is on the roadmap.
+- **Recordings:** a 1090 MHz recording (Recorder page) plays back through the decoder like the live stick, which is handy for testing an antenna or comparing gains later.
 
 ## Privacy
 
