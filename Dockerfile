@@ -5,7 +5,7 @@
 # The radio is plugged into the computer whose browser opens the page, not into this container (see docs/docker.md).
 
 # ---- 1. build the page from upstream OFFgrid-SDR + TS's patches, and run the tests that need no browser
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /src
 COPY . .
 RUN node tools/build.mjs && node tests/adsb.test.mjs && node tests/headers.test.mjs
